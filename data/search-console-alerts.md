@@ -6,10 +6,17 @@ The nightly website task works OPEN items first and marks each FIXED or EXPECTED
 ## 2026-10-07 — Page with redirect
 - Google's reason: "Page with redirect" (pages not indexed because they redirect).
 - Example URLs: not listed in the email; check sitemaps list only final URLs (no redirecting pages, e.g. old "Moved" pages).
-- Status: OPEN
+- Status: EXPECTED (checked 2026-11-29). Every sitemap URL returns 200 with no redirect. The only redirects are
+  http:// -> https:// and www. -> dralexehsan.com (Netlify, normal); Google reports those as "Page with redirect".
 
 ## 2026-11-09 — Alternate page with proper canonical tag; Excluded by 'noindex' tag
 - Google's reason: some pages not indexed because (a) they are alternates pointing to a canonical page and (b) they carry a noindex tag.
 - Example URLs: not listed in the email.
 - Likely expected: copied MedlinePlus guide pages are intentionally noindex, and EN/ES or .html duplicates may point to a canonical. Confirm canonicals and hreflang are correct, that no original page (homepages, medicines, visit guides, second opinion, help with costs, genetics, new pathway pages) is noindex or canonicalized away, and mark EXPECTED with the reason, or fix.
-- Status: OPEN
+- Status: FIXED / EXPECTED (checked 2026-11-29).
+  - noindex: expected for the 2,028 imported MedlinePlus copies (dist/guides/, made noindex 2026-11-29 and removed
+    from patient-guides-sitemap.xml) and for flyer, football guide, athlete and poster pages. No original page is noindex;
+    validate-release.py now enforces this.
+  - Alternate/canonical: expected. Netlify "pretty URLs" rewrite internal links to extensionless addresses
+    (/medicines), which serve the same page whose canonical is /medicines.html. Canonicals and hreflang are correct.
+  - Fixed: es.html (Spanish homepage) was missing from pages-sitemap.xml and was added.
