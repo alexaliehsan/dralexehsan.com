@@ -267,7 +267,8 @@ json.dump({'name': NAME + ' — Medical Education', 'short_name': 'Dr. Ehsan', '
                      {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]},
           open(f'{D}/site.webmanifest', 'w'), indent=1)
 
-main_pages = [p for p in pages if not p.startswith('guides/') and p != '404.html']
+main_pages = [p for p in pages if not p.startswith('guides/') and p != '404.html'
+              and 'noindex' not in open(f'{D}/{p}', encoding='utf-8').read()]
 with open(f'{D}/pages-sitemap.xml', 'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for p in main_pages:

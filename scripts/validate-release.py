@@ -42,11 +42,20 @@ for path,page in pages.items():
             if target.name=='genetics.html': allowed |= gene_ids
             assert unquote(u.fragment) in allowed, (path,ref,'missing anchor')
 posters=[]
-for name in ['sitemap.xml','patient-guides-sitemap.xml']:
+for name in ['sitemap.xml','pages-sitemap.xml','patient-guides-sitemap.xml']:
     for node in ET.parse(root/name).iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc'):
         u=urlsplit(node.text)
         assert u.hostname=='dralexehsan.com'
-        assert (root/(u.path.lstrip('/') or 'index.html')).exists(), node.text
+        target=root/(u.path.lstrip('/') or 'index.html')
+        assert target.exists(), node.text
+        if target.suffix=='.html':
+            assert 'noindex' not in target.read_text(), (node.text,'noindex page listed in sitemap')
+# Imported MedlinePlus copies stay out of search results; the original pages stay indexable.
+for path in (root/'guides').glob('*.html'):
+    assert 'name="robots" content="noindex' in path.read_text(), (path,'imported guide must be noindex')
+for name in ['index.html','es.html','medicines.html','medicines-es.html','cancer-visit-guide.html','cancer-visit-guide-es.html',
+             'second-opinion.html','second-opinion-es.html','help-with-costs.html','help-with-costs-es.html','genetics.html','books.html']:
+    assert 'noindex' not in (root/name).read_text(), (name,'original page must stay indexable')
 home=(root/'index.html').read_text()
 for required in ['google-site-verification','G-W67KPLQPDR','not affiliated']:
     assert required in home, required
