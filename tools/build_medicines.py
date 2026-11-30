@@ -94,6 +94,7 @@ CSS = """<style>
 .reg th{background:#f3f0fb}.asks{columns:2;gap:30px}.asks li{margin:0 0 10px;break-inside:avoid}
 #med-none{display:none;color:var(--muted)}
 @media (max-width:860px){.types,.meds{grid-template-columns:1fr}.asks{columns:1}}
+@media (max-width:600px){.reg thead{display:none}.reg tr{display:block;border-bottom:1px solid var(--line)}.reg th,.reg td{display:block;border:0;padding:4px 14px}.reg tbody th{padding-top:12px}.reg td:last-child{padding-bottom:12px}.reg td::before{content:attr(data-label);display:block;font-size:.8em;font-weight:700;opacity:.7}}
 </style>"""
 
 
@@ -110,7 +111,7 @@ def build(L):
         cards.append(f'''<article class="med" id="{slug}" data-k="{e(keys)}"><h3>{e(name)}</h3><p class="br">{e(brands)}</p>
 <dl><dt>{s['kind']}</dt><dd><span class="pill">{e(TYPES[typ][1 if es else 0])}</span></dd><dt>{s['used']}</dt><dd>{e(u_es if es else u_en)}</dd><dt>{s['given']}</dt><dd>{e(ROUTES[route][1 if es else 0])}</dd></dl>
 <p class="lk">{s['more']}{links}</p></article>''')
-    regs = ''.join(f'<tr id="reg-{n.lower().replace(" ", "-")}"><th scope="row">{e(n)}</th><td>{e(c_es if es else c_en)}</td><td>{e(u_es if es else u_en)}</td></tr>'
+    regs = ''.join(f'<tr id="reg-{n.lower().replace(" ", "-")}"><th scope="row">{e(n)}</th><td data-label="{e(s['contains'])}">{e(c_es if es else c_en)}</td><td data-label="{e(s['reg_used'])}">{e(u_es if es else u_en)}</td></tr>'
                    for n, c_en, c_es, u_en, u_es in REGIMENS)
     types = ''.join(f'<div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in s['types'])
     url = f"{SITE}/{s['file']}"
