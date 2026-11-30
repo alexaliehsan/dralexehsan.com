@@ -31,6 +31,7 @@ I = {
     'run': '<circle cx="14" cy="4.5" r="1.8"/><path d="m8 21 3-6 3 2v4M6 12l3-4 4 1 2 3h3M11 15l-1-5"/>',
     'pill': '<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="m9.5 9.5 5 5"/>',
     'chat': '<path d="M4 5h16v11H9l-5 4Z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>',
+    'syringe': '<path d="m18 2 4 4M17 7l3-3M19 9 8.7 19.3a2.4 2.4 0 0 1-3.4 0l-.6-.6a2.4 2.4 0 0 1 0-3.4L15 5"/><path d="m9 11 4 4M5 19l-3 3M14 4l6 6"/>',
     'book': '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19V5M8 7h7"/>',
 }
 
@@ -120,9 +121,9 @@ S = {
     sos='Medical emergency? Call 911 or go to the nearest emergency room.',
     latest_h='Watch Dr. Ehsan explain', latest_p='Short videos in plain language.',
     posts_h='Recent posts', vids_h='Videos',
-    videos=[('w0jY5PkpQN0', 'Prostate cancer', 'Warning signs, diagnosis, staging and treatment.'),
-            ('5wM0f4E9UtA', 'Hairy cell leukemia', 'A rare but very treatable blood cancer.'),
-            ('PIMimeQpu8Y', 'Multi-cancer blood tests', 'What these tests can and can’t tell you.')],
+    videos=[('U414NEIuRT0', 'Flu shot and cancer', 'Why patients and families should get this year’s shot now.', 'syringe'),
+            ('w0jY5PkpQN0', 'Prostate cancer', 'Warning signs, diagnosis, staging and treatment.', 'ribbon'),
+            ('5wM0f4E9UtA', 'Hairy cell leukemia', 'A rare but very treatable blood cancer.', 'drop')],
     play='Play video:', all_posts='See all posts', yt='YouTube channel',
     about_h='About Dr. Ehsan',
     about=['Dr. Alex Ehsan is a medical oncologist, hematologist and internist who cares for adults with cancer and blood disorders across Los Angeles, and supports patients and families through palliative and hospice care.',
@@ -279,7 +280,7 @@ def build(L):
     spots += f'<div class="spot tx"><span class="tag">{svg(I["video"])}{w}</span><h3>{n}</h3><p style="color:#cfcbe8;margin:0">{d}</p></div>'
     # Typographic, non-AI thumbnails: topic name on a brand colour, no photos of people.
     vicons = ['ribbon', 'drop', 'scan', 'pill', 'dna']
-    vids = ''.join(f'<article class="video v{k % 4}"><button type="button" data-yt="{v}" aria-label="{s["play"]} {t}"><span class="thumb" aria-hidden="true">{svg(I[vicons[k % len(vicons)]])}<b>{t}</b></span></button><div><h3 class="sr">{t}</h3><p>{d}</p></div></article>' for k, (v, t, d) in enumerate(s['videos']))
+    vids = ''.join(f'<article class="video v{k % 4}"><button type="button" data-yt="{v}" aria-label="{s["play"]} {t}"><span class="thumb" aria-hidden="true">{svg(I[ic[0] if ic else vicons[k % len(vicons)]])}<b>{t}</b></span></button><div><h3 class="sr">{t}</h3><p>{d}</p></div></article>' for k, (v, t, d, *ic) in enumerate(s['videos']))
     stats = ''.join(f'<li><b data-count="{n}" data-suffix="{suf}">{n:,}{suf}</b><span>{lab}</span></li>' for n, suf, lab in s['stats'])
     myths = ''.join(f'<li class="myth"{"" if k == 0 else " hidden"}><p class="m"><span class="tag t-myth">{s["myth_tag"]}</span>{m}</p><p class="f"><span class="tag t-fact">{s["fact_tag"]}</span>{f}</p></li>' for k, (m, f) in enumerate(s['myths']))
     al_href, al_lang, al_q, al_tap = s['alt_lang']
