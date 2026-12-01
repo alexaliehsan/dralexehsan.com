@@ -112,10 +112,15 @@ Added genetics.html with 1,500 public-domain MedlinePlus gene-function excerpts,
 - No real-browser visual/mobile QA was performed. The managed preview does not support this buildless static site; responsive CSS was retained and the new controls include narrow-screen layouts. Do not call these checks browser testing.
 - This completes this implementation and navigation pass. It does not certify independent clinical review of every general medical summary or make the social snapshot an automatic feed. No new clinical approval is attributed to Dr. Ehsan. The educational topic link routes to the existing public education page; it does not collect private medical questions.
 
-## Blood topics, gene trim and more myths — November 30, 2026 (preview, not yet published)
+## Blood topics, gene trim and more myths — November 30, 2026 (live on Netlify, confirmed December 1)
 - Dr. Ehsan searched "hemolytic anemia" and found nothing. Added 12 original plain-language blood topics in English and Spanish (hemolytic anemia, iron deficiency anemia, vitamin B12 deficiency, low platelets/ITP, TTP, von Willebrand disease, polycythemia vera, essential thrombocythemia, myelofibrosis, MGUS, neutropenia, high white count) plus hub pages blood-disorders.html / blood-disorders-es.html. Built by tools/build_blood_topics.py; listed first in homepage search and in pages-sitemap.xml. Marked as educational, with NIH/NCI/CDC/MedlinePlus sources. Awaiting Dr. Ehsan's clinical review; no review attributed.
 - Genetics directory cut from 1,510 genes to 72 common ones (the 40 hereditary cancer genes plus common tumor and blood genes). Note: scripts/build-genetics.py still builds the full list; do not rerun it without the same filter.
 - Homepage myth-or-fact card doubled from 6 to 12 (EN+ES), adding blood myths.
 - Homepage shortcut chips now include Blood disorders and Hemolytic anemia.
 - Checks: validate-release passed (2,083 pages), privacy check passed, phone-width pages have no sideways scroll and no script errors.
 - Same day, at Dr. Ehsan's request ("my bread and butter"): added 10 everyday clinic topics (EN+ES) via tools/clinic_topics.py: breast, colon/rectal, lung, MDS, multiple myeloma, CLL, CML, ALL, anemia overview, enlarged spleen. Hub regrouped (cancers / blood cancers / anemia and counts / bleeding and clotting). Proofread pass: Spanish now says "biometría hemática" (the term Downey patients use); MGUS follow-up interval corrected to 1–3 years by risk. Homepage search ranks his original pages first; homepage shortcuts point to them. 22 topics x 2 languages, all checked on phone width.
+
+## Nightly update — December 1, 2026
+- Social library page (social-updates.html) now shows the real post count and latest post date from social-posts.json, lists newest first, and includes Threads in the platform filter. It had still said "Retrieved September 27" and "X is not connected".
+- Added dist/_redirects so Netlify answers 404 for /social/* (unposted social graphics and videos were publicly reachable; the GitHub Pages workflow's exclusion does not apply on Netlify).
+- README/HOSTING now say Netlify.

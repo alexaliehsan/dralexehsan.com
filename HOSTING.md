@@ -1,4 +1,7 @@
-# Hosting — updated October 31, 2026
+# Hosting — updated December 1, 2026
+
+**Current host: Netlify** (publishes `dist/` from `main`; responses show `server: Netlify`). The GitHub Pages
+notes below are historical. DNS stays at Porkbun; do not change DNS or hosting settings from the nightly task.
 
 dralexehsan.com is now hosted on **GitHub Pages** from this repository (alexaliehsan/dralexehsan.com).
 Every push to `main` publishes `dist/` automatically (.github/workflows/deploy.yml). No ChatGPT/OpenAI Sites dependency.
