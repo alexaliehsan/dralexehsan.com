@@ -118,3 +118,4 @@ Added genetics.html with 1,500 public-domain MedlinePlus gene-function excerpts,
 - Homepage myth-or-fact card doubled from 6 to 12 (EN+ES), adding blood myths.
 - Homepage shortcut chips now include Blood disorders and Hemolytic anemia.
 - Checks: validate-release passed (2,083 pages), privacy check passed, phone-width pages have no sideways scroll and no script errors.
+- Same day, at Dr. Ehsan's request ("my bread and butter"): added 10 everyday clinic topics (EN+ES) via tools/clinic_topics.py: breast, colon/rectal, lung, MDS, multiple myeloma, CLL, CML, ALL, anemia overview, enlarged spleen. Hub regrouped (cancers / blood cancers / anemia and counts / bleeding and clotting). Proofread pass: Spanish now says "biometría hemática" (the term Downey patients use); MGUS follow-up interval corrected to 1–3 years by risk. Homepage search ranks his original pages first; homepage shortcuts point to them. 22 topics x 2 languages, all checked on phone width.

@@ -11,7 +11,7 @@
     var get = function (u) { return fetch(u).then(function (r) { return r.json(); }).catch(function () { return []; }); };
     return loading || (loading = Promise.all([get('medicines-index.json'), get('patient-guide-index.json')]).then(function (all) {
       data = all[0].concat(all[1]).map(function (g) {
-        return { id: g.id, url: g.url, med: g.kind === 'med', title: g.title, lang: g.language, t: norm(g.title), k: norm(g.title + ' ' + (g.terms || '')) };
+        return { id: g.id, url: g.url, med: g.kind === 'med', orig: g.kind === 'original', title: g.title, lang: g.language, t: norm(g.title), k: norm(g.title + ' ' + (g.terms || '')) };
       });
     }));
   }
@@ -27,6 +27,7 @@
       .map(function (g) {
         var s = g.t === nq ? 0 : g.t.indexOf(nq) === 0 ? 1 : g.t.indexOf(nq) > -1 ? 2 : 3;
         if (g.med) s = Math.min(s, 1) - 0.5;
+        if (g.orig) s -= 1.5; /* Dr. Ehsan's own pages first */
         return { g: g, s: s + (g.lang === want ? 0 : (g.med ? 5 : 0.5)) };
       })
       .sort(function (a, b) { return a.s - b.s || a.g.title.length - b.g.title.length; })

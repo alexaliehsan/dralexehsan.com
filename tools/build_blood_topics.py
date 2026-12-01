@@ -18,20 +18,21 @@ CSS = """<style>
 .tgrid li{margin:0}.tgrid a{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;height:100%}
 .tgrid strong{display:block;color:var(--ink);font-size:1.08rem}.tgrid span{color:#555;font-size:.95rem}
 .src{font-size:.92rem}
+@media print{.top,.foot,.p-hero{background:none!important;color:#000}.p-hero h1,.p-hero p{color:#000}}
 </style>"""
 
 L10N = {
  'en': dict(back='Back to home', home='index.html', other='Español', what='What it is', signs='Signs and symptoms', tests='How it is found', treat='How it is treated',
    urgent='Get care right away if', ask='Questions to ask your doctor', src='Sources', hub='blood-disorders.html', hub_label='All blood topics',
-   hub_title='Blood Disorders Explained | Dr. Alex Ehsan, MD, PhD', hub_h1='Blood disorders, explained simply',
-   hub_lead='Anemia, low or high blood counts, bleeding and clotting problems, and blood cancers, in plain words.',
+   hub_title='Cancer and Blood Disorders Explained | Dr. Alex Ehsan, MD, PhD', hub_h1='Cancer and blood disorders, explained simply',
+   hub_lead='The conditions Dr. Ehsan sees every day in clinic, in plain words. One page each, to read before or after your visit.',
    more='More blood and cancer topics', lib='Search all health topics',
    review='Written for Dr. Ehsan’s website in plain language from the sources below. Educational only; it is not medical advice for you and does not create a doctor–patient relationship. Your own care team knows your situation best.',
    legal='General education only. This is Dr. Ehsan’s personal, independent website and has no connection to any of his current or former employers.'),
  'es': dict(back='Volver al inicio', home='es.html', other='English', what='Qué es', signs='Señales y síntomas', tests='Cómo se detecta', treat='Cómo se trata',
    urgent='Busque atención de inmediato si', ask='Preguntas para su médico', src='Fuentes (en inglés)', hub='blood-disorders-es.html', hub_label='Todos los temas de la sangre',
-   hub_title='Enfermedades de la sangre explicadas | Dr. Alex Ehsan, MD, PhD', hub_h1='Enfermedades de la sangre, explicadas de forma sencilla',
-   hub_lead='Anemia, conteos bajos o altos, problemas de sangrado y coágulos, y cánceres de la sangre, en palabras sencillas.',
+   hub_title='Cáncer y enfermedades de la sangre explicados | Dr. Alex Ehsan, MD, PhD', hub_h1='Cáncer y enfermedades de la sangre, explicados de forma sencilla',
+   hub_lead='Las condiciones que el Dr. Ehsan ve todos los días en la clínica, en palabras sencillas. Una página para cada una, para leer antes o después de su cita.',
    more='Más temas de sangre y cáncer', lib='Buscar todos los temas de salud',
    review='Escrito para el sitio del Dr. Ehsan en lenguaje sencillo a partir de las fuentes de abajo. Solo educativo; no es un consejo médico para usted y no crea una relación médico–paciente. Su propio equipo médico conoce mejor su situación.',
    legal='Solo educación general. Este es el sitio personal e independiente del Dr. Ehsan y no tiene relación con sus empleadores actuales o anteriores.'),
@@ -56,7 +57,7 @@ topic('hemolytic-anemia', 'hemolytic anemia hemolysis hemolisis anemia hemolitic
   what=['Los glóbulos rojos normalmente viven unos 120 días. En la anemia hemolítica se destruyen antes, y la sangre lleva menos oxígeno.',
         'Puede ser <b>heredada</b> (como la anemia de células falciformes, la talasemia, la esferocitosis hereditaria o la deficiencia de G6PD) o <b>adquirida</b> más adelante. Las causas adquiridas incluyen que el sistema inmunitario ataque los glóbulos rojos (anemia hemolítica autoinmune, a veces ligada a linfoma o LLC), algunos medicamentos, infecciones, válvulas cardíacas artificiales y enfermedades que forman coágulos diminutos, como la PTT.'],
   signs=['Cansancio, debilidad, falta de aire', 'Piel pálida, corazón acelerado', 'Piel u ojos amarillos (ictericia)', 'Orina oscura, color té', 'Bazo agrandado (sensación de llenura en el lado izquierdo superior del abdomen)'],
-  tests=['Hemograma completo y conteo de reticulocitos (glóbulos rojos jóvenes; suele estar alto)', 'LDH y bilirrubina (a menudo altas) y haptoglobina (a menudo baja)', 'Prueba de antiglobulina directa (DAT o prueba de Coombs) para buscar anticuerpos en los glóbulos rojos', 'Frotis de sangre al microscopio y, a veces, pruebas de G6PD u otras pruebas hereditarias'],
+  tests=['Biometría hemática (hemograma) y conteo de reticulocitos (glóbulos rojos jóvenes; suele estar alto)', 'LDH y bilirrubina (a menudo altas) y haptoglobina (a menudo baja)', 'Prueba de antiglobulina directa (DAT o prueba de Coombs) para buscar anticuerpos en los glóbulos rojos', 'Frotis de sangre al microscopio y, a veces, pruebas de G6PD u otras pruebas hereditarias'],
   treat=['El tratamiento depende de la causa: suspender un medicamento, tratar una infección o un linfoma.', 'La anemia hemolítica autoinmune suele tratarse primero con esteroides; si hace falta se usan rituximab y otros tratamientos.', 'Ácido fólico, transfusiones cuando se necesitan y, a veces, quitar el bazo.'],
   urgent=['Tiene dolor de pecho, falta de aire o se siente a punto de desmayarse', 'La orina se oscurece o los ojos se ponen amarillos rápidamente', 'También tiene confusión, dolor de cabeza fuerte o puntitos rojos en la piel'],
   ask=['¿Qué está causando que mis glóbulos rojos se destruyan?', '¿Mi prueba de Coombs (DAT) es positiva?', '¿Alguno de mis medicamentos podría ser la causa?', '¿Necesito una transfusión y cuál es la meta de mi hemoglobina?']))
@@ -75,7 +76,7 @@ topic('iron-deficiency-anemia', 'iron deficiency anemia low iron ferritin anemia
   what=['El cuerpo necesita hierro para producir hemoglobina, la parte de los glóbulos rojos que lleva oxígeno. Sin suficiente hierro, los glóbulos rojos son pequeños y pocos.',
         'Las causas comunes son reglas abundantes, el embarazo, sangrado del estómago o los intestinos, poco hierro en la dieta y mala absorción (por ejemplo, enfermedad celíaca o cirugía para bajar de peso). En hombres y en mujeres después de la menopausia, los médicos buscan sangrado oculto en el intestino, incluido el cáncer de colon.'],
   signs=['Cansancio y poca energía', 'Falta de aire al hacer esfuerzo', 'Piel pálida, uñas quebradizas, caída del cabello', 'Antojo de hielo o de cosas que no son comida (pica)', 'Piernas inquietas por la noche'],
-  tests=['Hemograma (hemoglobina baja, glóbulos rojos pequeños)', 'Ferritina (reservas de hierro; si está baja confirma el diagnóstico)', 'Hierro, TIBC y saturación de transferrina', 'Con frecuencia colonoscopia y endoscopia para buscar sangrado'],
+  tests=['Biometría hemática (hemoglobina baja, glóbulos rojos pequeños)', 'Ferritina (reservas de hierro; si está baja confirma el diagnóstico)', 'Hierro, TIBC y saturación de transferrina', 'Con frecuencia colonoscopia y endoscopia para buscar sangrado'],
   treat=['Pastillas de hierro; tomarlas un día sí y otro no puede absorberse igual de bien y molestar menos el estómago.', 'Hierro por vena cuando las pastillas no funcionan, no se toleran o se necesita rápido.', 'Tratar la causa de la pérdida de hierro es tan importante como reponerlo.'],
   urgent=['Tiene heces negras o con sangre, o vomita sangre', 'Tiene dolor de pecho o se siente a punto de desmayarse'],
   ask=['¿Por qué me falta hierro?', '¿Necesito colonoscopia o endoscopia?', '¿Pastillas o hierro por vena, y por cuánto tiempo?', '¿Cuándo vuelven a medir mi ferritina?']))
@@ -94,7 +95,7 @@ topic('vitamin-b12-deficiency', 'vitamin B12 deficiency cobalamin pernicious ane
   what=['La vitamina B12 es necesaria para producir glóbulos rojos y mantener sanos los nervios. La falta de B12 causa glóbulos rojos grandes (anemia macrocítica) y puede dañar los nervios si dura mucho tiempo.',
         'Las causas incluyen la anemia perniciosa (el sistema inmunitario impide absorber la B12), cirugías del estómago o el intestino, el uso prolongado de metformina o de medicinas para la acidez, la edad avanzada y una dieta vegana sin suplementos.'],
   signs=['Cansancio, falta de aire', 'Adormecimiento u hormigueo en manos y pies', 'Problemas de equilibrio o de memoria', 'Lengua adolorida y lisa'],
-  tests=['Hemograma (anemia con glóbulos rojos grandes)', 'Nivel de vitamina B12; ácido metilmalónico si el resultado es dudoso', 'Anticuerpos de anemia perniciosa'],
+  tests=['Biometría hemática (anemia con glóbulos rojos grandes)', 'Nivel de vitamina B12; ácido metilmalónico si el resultado es dudoso', 'Anticuerpos de anemia perniciosa'],
   treat=['Inyecciones de B12 o pastillas de B12 en dosis altas. Con anemia perniciosa, el tratamiento suele ser de por vida.', 'Los síntomas de los nervios mejoran más si el tratamiento empieza pronto.'],
   urgent=['Tiene debilidad nueva, dificultad para caminar o confusión'],
   ask=['¿Por qué tengo la B12 baja?', '¿Inyecciones o pastillas, y por cuánto tiempo?', '¿También deben medir mi folato?']))
@@ -113,7 +114,7 @@ topic('low-platelets-itp', 'low platelets thrombocytopenia ITP immune thrombocyt
   what=['Las plaquetas ayudan a que la sangre coagule. Un conteo normal es de unas 150,000 a 450,000. Un conteo bajo se llama trombocitopenia.',
         'Las causas incluyen la PTI (el sistema inmunitario destruye las plaquetas), la quimioterapia, algunos medicamentos como la heparina, infecciones, enfermedad del hígado con bazo agrandado y problemas de la médula ósea. La PTI suele diagnosticarse después de descartar otras causas.'],
   signs=['Moretones con facilidad', 'Puntitos rojo-morados en la piel (petequias)', 'Sangrado de nariz o de encías', 'Reglas abundantes; sangre en la orina o las heces'],
-  tests=['Hemograma, repetido para confirmar', 'Frotis de sangre para verificar que el conteo es real', 'Pruebas de VIH, hepatitis C y otras causas; biopsia de médula ósea solo en algunos casos'],
+  tests=['Biometría hemática, repetida para confirmar', 'Frotis de sangre para verificar que el conteo es real', 'Pruebas de VIH, hepatitis C y otras causas; biopsia de médula ósea solo en algunos casos'],
   treat=['Muchas personas con PTI leve y sin sangrado solo necesitan vigilancia.', 'Los esteroides o la inmunoglobulina por vena (IGIV) suben el conteo rápido.', 'A largo plazo hay agonistas del receptor de trombopoyetina (romiplostim, eltrombopag, avatrombopag), rituximab, fostamatinib y, a veces, quitar el bazo.'],
   urgent=['Tiene un sangrado que no para, vomita sangre o tiene heces negras', 'Tiene dolor de cabeza fuerte, confusión o cambios en la vista', 'También tiene fiebre, confusión u orina oscura (puede ser PTT, una emergencia)'],
   ask=['¿Qué tan bajo es demasiado bajo para mí?', '¿Qué actividades o medicinas (como aspirina o ibuprofeno) debo evitar?', '¿Necesito tratamiento ahora o solo vigilancia?']))
@@ -132,7 +133,7 @@ topic('ttp', 'TTP thrombotic thrombocytopenic purpura ADAMTS13 plasma exchange c
   what=['En la PTT se forman coágulos diminutos en los vasos pequeños. Gastan las plaquetas y rompen los glóbulos rojos (un tipo de anemia hemolítica), y pueden dañar el cerebro, el corazón y los riñones.',
         'La mayoría de la PTT en adultos se debe a un anticuerpo contra una enzima llamada ADAMTS13. También existe una forma heredada poco común.'],
   signs=['Moretones o puntitos rojos en la piel', 'Cansancio, piel pálida o amarilla, orina oscura', 'Confusión, dolor de cabeza, dificultad para hablar, síntomas parecidos a un derrame', 'Dolor de pecho o de abdomen'],
-  tests=['Hemograma (plaquetas bajas y anemia) y frotis con glóbulos rojos rotos (esquistocitos)', 'LDH (alta) y haptoglobina (baja)', 'Nivel de actividad de ADAMTS13'],
+  tests=['Biometría hemática (plaquetas bajas y anemia) y frotis con glóbulos rojos rotos (esquistocitos)', 'LDH (alta) y haptoglobina (baja)', 'Nivel de actividad de ADAMTS13'],
   treat=['La PTT se trata en el hospital de inmediato, a menudo antes de tener los resultados.', 'El recambio de plasma, los esteroides, caplacizumab y rituximab son tratamientos estándar de la forma adquirida.'],
   urgent=['Tiene plaquetas bajas y además confusión, dolor de cabeza fuerte, debilidad, dolor de pecho u orina oscura. Llame al 911 o vaya a emergencias.'],
   ask=['¿Cuál fue mi nivel de ADAMTS13?', '¿Cuáles son las señales de que vuelve?', '¿Con qué frecuencia revisarán mis conteos al salir del hospital?']))
@@ -170,7 +171,7 @@ topic('polycythemia-vera', 'polycythemia vera PV high hemoglobin high hematocrit
   what=['La policitemia vera (PV) es una neoplasia mieloproliferativa: la médula ósea produce demasiados glóbulos rojos y a menudo también plaquetas y glóbulos blancos. La sangre espesa aumenta el riesgo de coágulos.',
         'Casi todas las personas con PV tienen un cambio en el gen JAK2. Muchas viven décadas con un buen cuidado. No toda hemoglobina alta es PV; fumar, la apnea del sueño y la testosterona son causas comunes.'],
   signs=['Dolor de cabeza, mareo, vista borrosa', 'Picazón, sobre todo después de un baño caliente', 'Cara roja, ardor en manos o pies', 'Llenura en el lado izquierdo superior del abdomen (bazo grande)', 'Coágulos de sangre'],
-  tests=['Hemograma (hemoglobina y hematocrito altos)', 'Prueba de mutación de JAK2', 'Nivel de EPO; a veces biopsia de médula ósea'],
+  tests=['Biometría hemática (hemoglobina y hematocrito altos)', 'Prueba de mutación de JAK2', 'Nivel de EPO; a veces biopsia de médula ósea'],
   treat=['Flebotomía (sacar sangre) para mantener el hematocrito por debajo de 45%.', 'Aspirina en dosis baja para la mayoría.', 'Hidroxiurea, interferón o ruxolitinib para personas de mayor riesgo.'],
   urgent=['Tiene señales de derrame cerebral, dolor de pecho o una pierna hinchada y adolorida', 'Le falta el aire de repente'],
   ask=['¿Mi riesgo es bajo o alto?', '¿Qué meta de hematocrito debemos mantener?', '¿Debo tomar aspirina?']))
@@ -189,7 +190,7 @@ topic('essential-thrombocythemia', 'essential thrombocythemia ET high platelets 
   what=['Las plaquetas altas casi siempre son <b>reactivas</b>: por falta de hierro, infección, inflamación, cirugía o falta del bazo. Suelen bajar al tratar la causa.',
         'La trombocitemia esencial (TE) es una neoplasia mieloproliferativa de crecimiento lento en la que la médula produce demasiadas plaquetas. Está ligada a cambios en los genes JAK2, CALR o MPL y puede aumentar el riesgo de coágulos o, con conteos muy altos, de sangrado.'],
   signs=['A menudo ninguno; se encuentra en un análisis de rutina', 'Dolor de cabeza, mareo, ardor en manos o pies', 'Coágulos o, con menos frecuencia, sangrado'],
-  tests=['Repetir el hemograma y estudios de hierro', 'Pruebas de los genes JAK2, CALR y MPL', 'A veces biopsia de médula ósea'],
+  tests=['Repetir la biometría hemática y estudios de hierro', 'Pruebas de los genes JAK2, CALR y MPL', 'A veces biopsia de médula ósea'],
   treat=['Plaquetas altas reactivas: tratar la causa.', 'TE: aspirina en dosis baja para muchas personas; hidroxiurea, anagrelida o interferón para las de mayor riesgo.'],
   urgent=['Tiene señales de derrame cerebral o infarto, o una pierna hinchada y adolorida', 'Tiene un sangrado que no para'],
   ask=['¿Esto es reactivo o TE?', '¿Mi riesgo de coágulos es bajo o alto?', '¿Debo tomar aspirina?']))
@@ -208,7 +209,7 @@ topic('myelofibrosis', 'myelofibrosis MF scarring bone marrow JAK inhibitor ruxo
   what=['En la mielofibrosis se acumula tejido cicatricial en la médula ósea, y esta no puede producir sangre normalmente. Entonces la sangre se produce en el bazo y el hígado, que crecen.',
         'Puede empezar por sí sola (primaria) o aparecer años después de una policitemia vera o una trombocitemia esencial. Está ligada a cambios en los genes JAK2, CALR o MPL.'],
   signs=['Cansancio por anemia', 'Llenarse rápido al comer, dolor bajo las costillas izquierdas (bazo grande)', 'Sudores nocturnos, fiebre, pérdida de peso', 'Dolor de huesos, moretones fáciles'],
-  tests=['Hemograma y frotis de sangre', 'Biopsia de médula ósea', 'Pruebas genéticas (JAK2, CALR, MPL y otras) para estimar el riesgo'],
+  tests=['Biometría hemática y frotis de sangre', 'Biopsia de médula ósea', 'Pruebas genéticas (JAK2, CALR, MPL y otras) para estimar el riesgo'],
   treat=['Algunas personas al principio solo necesitan vigilancia.', 'Los inhibidores de JAK (ruxolitinib, fedratinib, pacritinib, momelotinib) reducen el bazo y alivian síntomas.', 'Tratamientos para la anemia y transfusiones.', 'El trasplante de células madre es la única cura y se considera en pacientes de mayor riesgo que están en condiciones.'],
   urgent=['Tiene fiebre con glóbulos blancos bajos, sangrado fuerte o dolor de abdomen fuerte y repentino'],
   ask=['¿Cuál es mi puntaje de riesgo?', '¿Soy candidato a trasplante de células madre?', '¿Qué inhibidor de JAK va con mis conteos?']))
@@ -220,15 +221,15 @@ topic('mgus', 'MGUS monoclonal gammopathy of undetermined significance M protein
         'It is common after age 50, causes no symptoms and is not cancer. About 1 in 100 people with MGUS each year go on to develop multiple myeloma or a related disease, so it is checked over time.'],
   signs=['Usually none; found while testing for something else'],
   tests=['Serum protein electrophoresis (SPEP) and immunofixation', 'Serum free light chains', 'CBC, calcium and kidney tests; sometimes a bone marrow biopsy or bone imaging'],
-  treat=['No treatment is needed. Blood tests are repeated, usually at 6 months and then every 1 to 2 years if stable.'],
+  treat=['No treatment is needed. Blood tests are repeated, usually at 6 months and then every 1 to 3 years if stable, depending on risk.'],
   urgent=['You have new bone pain, a broken bone with little injury, or new numbness'],
   ask=['Is my MGUS low or higher risk?', 'How often should I be checked?', 'Which symptoms should I report between visits?']),
  dict(title='MGUS (gammapatía monoclonal)', lead='Un hallazgo común en la sangre, casi siempre inofensivo, que necesita seguimiento y no tratamiento.',
   what=['MGUS (gammapatía monoclonal de significado incierto) quiere decir que hay una pequeña cantidad de una proteína anormal, llamada proteína M, en la sangre. La produce un pequeño grupo de células plasmáticas.',
         'Es común después de los 50 años, no da síntomas y no es cáncer. Cada año, alrededor de 1 de cada 100 personas con MGUS desarrolla mieloma múltiple o una enfermedad parecida, por eso se revisa con el tiempo.'],
   signs=['Por lo general ninguno; se encuentra al buscar otra cosa'],
-  tests=['Electroforesis de proteínas en suero (SPEP) e inmunofijación', 'Cadenas ligeras libres en suero', 'Hemograma, calcio y pruebas de riñón; a veces biopsia de médula ósea o estudios de huesos'],
-  treat=['No necesita tratamiento. Se repiten los análisis, por lo general a los 6 meses y luego cada 1 a 2 años si está estable.'],
+  tests=['Electroforesis de proteínas en suero (SPEP) e inmunofijación', 'Cadenas ligeras libres en suero', 'Biometría hemática, calcio y pruebas de riñón; a veces biopsia de médula ósea o estudios de huesos'],
+  treat=['No necesita tratamiento. Se repiten los análisis, por lo general a los 6 meses y luego cada 1 a 3 años si está estable, según el riesgo.'],
   urgent=['Tiene dolor de huesos nuevo, una fractura con un golpe pequeño o adormecimiento nuevo'],
   ask=['¿Mi MGUS es de riesgo bajo o más alto?', '¿Cada cuánto debo revisarme?', '¿Qué síntomas debo avisar entre visitas?']))
 
@@ -246,7 +247,7 @@ topic('neutropenia', 'neutropenia low white blood cell count low WBC ANC absolut
   what=['Los neutrófilos son glóbulos blancos que combaten las bacterias. Neutropenia quiere decir que el conteo absoluto de neutrófilos (ANC) está bajo, por lo general menos de 1,500; menos de 500 es grave.',
         'Las causas comunes son la quimioterapia, otros medicamentos, infecciones, falta de vitaminas, enfermedades autoinmunes y enfermedades de la médula ósea. Algunas personas sanas, sobre todo de ascendencia africana o del Medio Oriente, tienen conteos naturalmente más bajos (asociados al genotipo Duffy nulo), lo cual no es peligroso.'],
   signs=['Un conteo bajo por sí solo no da síntomas', 'Infecciones: fiebre, escalofríos, dolor de garganta, tos, ardor al orinar, una zona de la piel roja o adolorida'],
-  tests=['Hemograma con diferencial (ANC)', 'Repetir los conteos con el tiempo; a veces B12, cobre y otras pruebas, o biopsia de médula ósea'],
+  tests=['Biometría hemática con diferencial (ANC)', 'Repetir los conteos con el tiempo; a veces B12, cobre y otras pruebas, o biopsia de médula ósea'],
   treat=['Tratar la causa. Durante la quimioterapia pueden darse inyecciones de factores de crecimiento (filgrastim, pegfilgrastim).', 'Lávese las manos con frecuencia y evite a personas enfermas.'],
   urgent=['Está en quimioterapia y tiene una temperatura de 100.4°F (38°C) o más. Llame de inmediato a su equipo de cáncer o vaya a emergencias; no espere hasta la mañana.'],
   ask=['¿Cuál es mi ANC hoy?', '¿Cuándo estarán más bajos mis conteos después de la quimio?', '¿A quién llamo si tengo fiebre de noche o en fin de semana?']))
@@ -265,11 +266,24 @@ topic('high-white-blood-cell-count', 'high white blood cell count leukocytosis h
   what=['Un conteo normal de glóbulos blancos (WBC) es de unos 4,000 a 11,000. Un conteo más alto se llama leucocitosis.',
         'Las causas más comunes son infecciones, inflamación, estrés, fumar, obesidad, embarazo y esteroides como la prednisona. Con menos frecuencia, un conteo alto viene de un cáncer de la sangre como la leucemia linfocítica crónica (LLC), la leucemia mieloide crónica (LMC) o una leucemia aguda.'],
   signs=['Dependen de la causa', 'Señales de alerta de un problema de la sangre: fiebres, sudores nocturnos, pérdida de peso, ganglios inflamados, moretones fáciles'],
-  tests=['Hemograma con diferencial (qué glóbulos blancos están altos)', 'Frotis de sangre revisado por un especialista', 'Citometría de flujo o prueba de BCR-ABL si se sospecha una leucemia'],
+  tests=['Biometría hemática con diferencial (qué glóbulos blancos están altos)', 'Frotis de sangre revisado por un especialista', 'Citometría de flujo o prueba de BCR-ABL si se sospecha una leucemia'],
   treat=['Tratar la causa. Un conteo un poco alto con una razón clara a menudo solo necesita repetir el análisis.'],
   urgent=['Su WBC está muy alto y tiene confusión, falta de aire, sangrado o fiebre'],
   ask=['¿Qué tipo de glóbulo blanco está alto?', '¿Mis medicinas o el cigarro podrían explicarlo?', '¿Necesito ver a un hematólogo o repetir el análisis?']))
 
+
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from clinic_topics import add as _add_clinic
+_add_clinic(topic)
+
+GROUPS = [
+ (('Cancers I see every day', 'Cánceres que veo todos los días'), ['breast-cancer', 'colon-cancer', 'lung-cancer']),
+ (('Blood cancers and related conditions', 'Cánceres de la sangre y condiciones relacionadas'), ['mds', 'mgus', 'multiple-myeloma', 'cll', 'cml', 'all', 'myelofibrosis', 'polycythemia-vera', 'essential-thrombocythemia']),
+ (('Anemia and blood counts', 'Anemia y conteos de la sangre'), ['anemia', 'iron-deficiency-anemia', 'vitamin-b12-deficiency', 'hemolytic-anemia', 'neutropenia', 'high-white-blood-cell-count', 'enlarged-spleen']),
+ (('Bleeding and clotting', 'Sangrado y coágulos'), ['low-platelets-itp', 'ttp', 'von-willebrand-disease']),
+]
+assert sorted(x for _, g in GROUPS for x in g) == sorted(t[0] for t in T)
 
 def ul(items): return '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 
@@ -319,14 +333,15 @@ for L in ('en', 'es'):
                 f'<p><a href="{s["hub"]}">← {s["hub_label"]}</a> · <a href="all-resources.html#library">{s["lib"]}</a></p>')
         title = f'{t["title"]} | Dr. Alex Ehsan, MD, PhD'
         (D / f).write_text(shell(L, f, of, title, t['lead'], t['title'], t['lead'], body), encoding='utf-8')
-        cards.append(f'<li><a href="{f}"><strong>{t["title"]}</strong><span>{t["lead"]}</span></a></li>')
+        cards.append((slug, f'<li><a href="{f}"><strong>{t["title"]}</strong><span>{t["lead"]}</span></a></li>'))
         index_entries.append({'title': t['title'], 'url': f, 'language': 'English' if L == 'en' else 'Spanish', 'terms': t['title'] + ' ' + terms, 'kind': 'original'})
     hub, ohub = s['hub'], L10N['es' if L == 'en' else 'en']['hub']
     extra = ('<h2>' + s['more'] + '</h2><ul class="tgrid">' +
              ''.join(f'<li><a href="{u}"><strong>{n}</strong></a></li>' for u, n in (
                  [('aml-guide.html', 'Acute myeloid leukemia (AML)'), ('guides/5620.html', 'Leukemia'), ('guides/117.html', 'Lymphoma'), ('guides/332.html', 'Myeloma'), ('guides/139.html', 'Anemia (general)')] if L == 'en' else
                  [('aml-guide.html', 'Leucemia mieloide aguda (en inglés)'), ('patient-guides.html?lang=es&q=leucemia', 'Leucemia'), ('patient-guides.html?lang=es&q=linfoma', 'Linfoma'), ('patient-guides.html?lang=es&q=mieloma', 'Mieloma'), ('patient-guides.html?lang=es&q=anemia', 'Anemia (general)')])) + '</ul>')
-    body = '<ul class="tgrid">' + ''.join(cards) + '</ul>' + extra + f'<p class="note">{s["review"]}</p>'
+    cd = dict(cards)
+    body = ''.join(f'<h2>{names[0 if L == "en" else 1]}</h2><ul class="tgrid">' + ''.join(cd[x] for x in g) + '</ul>' for names, g in GROUPS) + extra + f'<p class="note">{s["review"]}</p>'
     (D / hub).write_text(shell(L, hub, ohub, s['hub_title'], s['hub_lead'], s['hub_h1'], s['hub_lead'], body, 'CollectionPage'), encoding='utf-8')
     index_entries.append({'title': s['hub_h1'], 'url': hub, 'language': 'English' if L == 'en' else 'Spanish', 'terms': 'blood disorders hematology anemia platelets clotting bleeding sangre hematologia', 'kind': 'original'})
 
