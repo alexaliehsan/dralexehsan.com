@@ -1,0 +1,5 @@
+# Netlify redirects (dist/ is the published folder).
+# Social media working files (dist/social/) stay in the GitHub repo for posting runs,
+# which use raw.githubusercontent.com URLs. They are not part of the website, so the
+# site answers "not found" for them instead of serving unposted drafts and videos.
+/social/*  /404.html  404!
