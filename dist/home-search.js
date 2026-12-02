@@ -1,4 +1,4 @@
-/* Instant search over the 2,028 patient guides. Loads the index only when someone starts searching. */
+/* Instant search over the original guides, medicines and MedlinePlus topics (MedlinePlus results open medlineplus.gov). Loads the index only when someone starts searching. */
 (function () {
   var form = document.getElementById('find'), input = document.getElementById('find-q'), box = document.getElementById('find-results');
   if (!form || !input || !box) return;
@@ -33,7 +33,7 @@
       .sort(function (a, b) { return a.s - b.s || a.g.title.length - b.g.title.length; })
       .slice(0, 7);
     var html = hits.map(function (h) {
-      return '<a href="' + (h.g.url || 'guides/' + h.g.id + '.html') + '"><strong>' + esc(h.g.title) + '</strong><span>' + (h.g.med ? T.med : h.g.lang === 'Spanish' ? T.sp : T.en) + '</span></a>';
+      return '<a href="' + (h.g.url || 'guides/' + h.g.id + '.html') + '"><strong>' + esc(h.g.title) + '</strong><span>' + (h.g.med ? T.med : h.g.lang === 'Spanish' ? T.sp : T.en) + (h.g.med || h.g.orig ? '' : ' · MedlinePlus') + '</span></a>';
     }).join('');
     html += '<a class="all" href="' + libraryUrl(q) + '">' + (hits.length ? T.all : T.none) + ' “' + esc(q) + '” →</a>';
     box.innerHTML = html; box.hidden = false;
@@ -56,7 +56,7 @@
     e.preventDefault();
     var q = input.value.trim(); if (!q) { input.focus(); return; }
     var first = box.hidden ? null : box.querySelector('a:not(.all)');
-    var exact = first && (norm(first.textContent.replace(/(English|Spanish|Inglés|Español|Medicine|Medicamento)$/, '')) === norm(q) || /medicines/.test(first.getAttribute('href')));
+    var exact = first && (norm(first.textContent.replace(/(English|Spanish|Inglés|Español|Medicine|Medicamento)( · MedlinePlus)?$/, '')) === norm(q) || /medicines/.test(first.getAttribute('href')));
     location.href = exact ? first.getAttribute('href') : libraryUrl(q);
   });
 

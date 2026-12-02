@@ -56,6 +56,12 @@ for path in (root/'guides').glob('*.html'):
 for name in ['index.html','es.html','medicines.html','medicines-es.html','cancer-visit-guide.html','cancer-visit-guide-es.html',
              'second-opinion.html','second-opinion-es.html','help-with-costs.html','help-with-costs-es.html','genetics.html','books.html']:
     assert 'noindex' not in (root/name).read_text(), (name,'original page must stay indexable')
+# Retired MedlinePlus copies: every old /guides/N.html address must keep redirecting to MedlinePlus.
+retired=json.loads((root.parent/'data'/'medlineplus-guide-redirects.json').read_text())
+redirects=(root/'_redirects').read_text()
+for gid,target in retired.items():
+    assert f'/guides/{gid}.html  {target}  301' in redirects, ('missing redirect',gid)
+    assert not (root/'guides'/f'{gid}.html').exists(), ('retired copy still published',gid)
 home=(root/'index.html').read_text()
 for required in ['google-site-verification','G-W67KPLQPDR','not affiliated']:
     assert required in home, required
