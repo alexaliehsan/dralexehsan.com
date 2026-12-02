@@ -338,7 +338,7 @@ for L in ('en', 'es'):
     hub, ohub = s['hub'], L10N['es' if L == 'en' else 'en']['hub']
     extra = ('<h2>' + s['more'] + '</h2><ul class="tgrid">' +
              ''.join(f'<li><a href="{u}"><strong>{n}</strong></a></li>' for u, n in (
-                 [('aml-guide.html', 'Acute myeloid leukemia (AML)'), ('guides/5620.html', 'Leukemia'), ('guides/117.html', 'Lymphoma'), ('guides/332.html', 'Myeloma'), ('guides/139.html', 'Anemia (general)')] if L == 'en' else
+                 [('aml-guide.html', 'Acute myeloid leukemia (AML)'), ('https://medlineplus.gov/leukemia.html', 'Leukemia'), ('https://medlineplus.gov/lymphoma.html', 'Lymphoma'), ('https://medlineplus.gov/multiplemyeloma.html', 'Myeloma'), ('https://medlineplus.gov/anemia.html', 'Anemia (general)')] if L == 'en' else
                  [('aml-guide.html', 'Leucemia mieloide aguda (en inglés)'), ('patient-guides.html?lang=es&q=leucemia', 'Leucemia'), ('patient-guides.html?lang=es&q=linfoma', 'Linfoma'), ('patient-guides.html?lang=es&q=mieloma', 'Mieloma'), ('patient-guides.html?lang=es&q=anemia', 'Anemia (general)')])) + '</ul>')
     cd = dict(cards)
     body = ''.join(f'<h2>{names[0 if L == "en" else 1]}</h2><ul class="tgrid">' + ''.join(cd[x] for x in g) + '</ul>' for names, g in GROUPS) + extra + f'<p class="note">{s["review"]}</p>'

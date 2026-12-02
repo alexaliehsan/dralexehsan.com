@@ -1,5 +1,5 @@
 """Build the Los Angeles edition homepage: English (index.html) and Spanish (es.html)."""
-import json, math, re, sys, html as H
+import json, math, os, re, sys, html as H
 D = sys.argv[1] if len(sys.argv) > 1 else 'dist'
 SITE = 'https://dralexehsan.com'
 
@@ -82,7 +82,7 @@ S = {
     h1='Clear answers about cancer and blood disorders.',
     lead='Free, plain-language answers for patients and families, written by a cancer and blood doctor, in English and Spanish.',
     alt_lang=('es.html', 'es', '¿Prefiere español?', 'Toque aquí'),
-    stats=[(2000, '+', 'patient guides'), (60, '+', 'cancer medicines'), (1500, '+', 'genes explained'), (2, '', 'languages')],
+    stats=[(2000, '+', 'patient topics'), (60, '+', 'cancer medicines'), (70, '+', 'common genes explained'), (2, '', 'languages')],
     myth_h='Myth or fact?', myth_p='Common cancer and blood myths, answered.', myth_tag='Myth', fact_tag='Fact', myth_prev='Previous myth', myth_next='Next myth',
     myth_src='Sources: National Cancer Institute and NIH', myth_url='https://www.cancer.gov/about-cancer/causes-prevention/risk/myths',
     myths=[('Eating sugar makes cancer grow faster.', 'No study shows that eating sugar makes cancer worse, or that cutting it out makes cancer shrink. A balanced diet helps you stay strong during treatment.'),
@@ -117,7 +117,7 @@ S = {
           ('list', 'cancer-visit-guide.html', '3. Prepare for my visit', 'Printable questions to bring'),
           ('pill', 'medicines.html', 'Look up a medicine', 'Rituxan, Keytruda and 60+ more'),
           ('hands', 'help-with-costs.html', 'Help with costs and rides', 'Medi-Cal rides and free support'),
-          ('dna', 'genetics.html', 'Look up a gene result', 'BRCA1, CDH1 and 1,500 more')],
+          ('dna', 'genetics.html', 'Look up a gene result', 'BRCA1, CDH1 and 70 more')],
     loc_h='Clinics and telemedicine', loc_p='Dr. Ehsan sees patients in person in Los Angeles every other week, and by video from Texas in between.',
     clinics=[('downey', 'Mon–Thu, week one', 'Downey', 'In-person visits, Monday through Thursday.'),
              ('culver', 'Friday, week one', 'Culver City', 'In-person visits on Friday.')],
@@ -174,7 +174,7 @@ S = {
     h1='Respuestas claras sobre el cáncer y la sangre.',
     lead='Respuestas gratuitas y en palabras sencillas para pacientes y familias, escritas por un médico de cáncer y de la sangre, en español y en inglés.',
     alt_lang=('index.html', 'en', 'Prefer English?', 'Tap here'),
-    stats=[(2000, '+', 'guías para pacientes'), (60, '+', 'medicamentos contra el cáncer'), (1500, '+', 'genes explicados'), (2, '', 'idiomas')],
+    stats=[(2000, '+', 'temas para pacientes'), (60, '+', 'medicamentos contra el cáncer'), (70, '+', 'genes comunes explicados'), (2, '', 'idiomas')],
     myth_h='¿Mito o realidad?', myth_p='Mitos comunes sobre el cáncer y la sangre, respondidos.', myth_tag='Mito', fact_tag='Realidad', myth_prev='Mito anterior', myth_next='Siguiente mito',
     myth_src='Fuentes: Instituto Nacional del Cáncer y NIH (en inglés)', myth_url='https://www.cancer.gov/about-cancer/causes-prevention/risk/myths',
     myths=[('Comer azúcar hace que el cáncer crezca más rápido.', 'Ningún estudio muestra que comer azúcar empeore el cáncer, ni que dejar de comerla lo haga encoger. Una dieta equilibrada le ayuda a mantenerse fuerte durante el tratamiento.'),
@@ -192,7 +192,7 @@ S = {
     vid_more='Más videos en YouTube', train_h='Formación y trayectoria',
     areas=['Oncología médica', 'Hematología', 'Medicina interna', 'Cuidados paliativos y hospicio'],
     search_label='Busque un diagnóstico, prueba o medicamento', search_ph='p. ej. cáncer de mama, anemia, Rituxan', search_btn='Buscar',
-    chips=[('breast-cancer-es.html', 'Cáncer de mama'), ('5620', 'Leucemia'), ('117', 'Linfoma'), ('multiple-myeloma-es.html', 'Mieloma'), ('blood-disorders-es.html', 'Temas de cáncer y sangre'), ('hemolytic-anemia-es.html', 'Anemia hemolítica'), ('anemia.html', 'Anemia'), ('1104', 'Estudios de imagen')],
+    chips=[('breast-cancer-es.html', 'Cáncer de mama'), ('5620', 'Leucemia'), ('117', 'Linfoma'), ('multiple-myeloma-es.html', 'Mieloma'), ('blood-disorders-es.html', 'Temas de cáncer y sangre'), ('hemolytic-anemia-es.html', 'Anemia hemolítica'), ('anemia-es.html', 'Anemia'), ('1104', 'Estudios de imagen')],
     rh_h='Dónde encontrar al Dr. Ehsan', rh_p='Trabaja en un ciclo de dos semanas.',
     w1='Semana uno: Los Ángeles, en persona', w2='Semana dos: telemedicina desde Texas',
     days=['Lun', 'Mar', 'Mié', 'Jue', 'Vie'],
@@ -261,14 +261,18 @@ SOCIAL = [('YouTube', 'https://www.youtube.com/channel/UCebRk_dXqIBByJnKBIfRLXA'
           ('LinkedIn', 'https://www.linkedin.com/in/alex-ehsan-35426699'), ('X', 'https://x.com/DrAlexEhsan')]
 
 
-def es_pair(gid):
-    t = open(f'{D}/guides/{gid}.html', encoding='utf-8').read()
-    m = re.search(r'hreflang="es" href="https://dralexehsan\.com/guides/(\d+)\.html"', t)
-    return m.group(1) if m else gid
+# The MedlinePlus copies (guides/N.html) were retired in December 2026; link to the live MedlinePlus page.
+MEDLINEPLUS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'medlineplus-guide-redirects.json')))
+
+
+def mp(gid, es=False):
+    u = MEDLINEPLUS[gid]
+    return u.replace('https://medlineplus.gov/', 'https://medlineplus.gov/spanish/') if es and '/spanish/' not in u else u
 
 
 def fix(h):
-    return re.sub(r'\{es:(\d+)\}', lambda m: es_pair(m.group(1)), h)
+    h = re.sub(r'guides/\{es:(\d+)\}\.html', lambda m: mp(m.group(1), True), h)
+    return re.sub(r'guides/(\d+)\.html', lambda m: mp(m.group(1)), h)
 
 
 def maps(addr):
@@ -278,10 +282,9 @@ def maps(addr):
 def build(L):
     s = S[L]
     url = SITE + '/' + ('' if L == 'en' else 'es.html')
-    gid = es_pair if L == 'es' else (lambda g: g)
     nav = ''.join(f'<a href="{h}">{t}</a>' for h, t in s['nav'])
     lang = f'<a class="lang" href="{s["other"]}" lang="{s["other_lang"]}" hreflang="{s["other_lang"]}">{s["other_label"]}</a>'
-    chips = ''.join(f'<a href="{g if g.endswith(".html") else "guides/" + gid(g) + ".html"}">{n}</a>' for g, n in s['chips'])
+    chips = ''.join(f'<a href="{g if g.endswith(".html") else mp(g, L == 'es')}">{n}</a>' for g, n in s['chips'])
     days = ''.join(f'<li class="{"d-culver" if i == 4 else "d-downey"}"><b>{d}</b>{s["culver"] if i == 4 else s["downey"]}</li>' for i, d in enumerate(s['days']))
     care = ''.join(f'<a href="{fix(h)}">{svg(I[i])}<h3>{t}</h3><span>{d}</span></a>' for i, h, t, d in s['care'])
     helps = ''.join(f'<a href="{fix(h)}"><i class="tb">{svg(I[i])}</i><div><strong>{t}</strong><span>{d}</span></div></a>' for i, h, t, d in s['help'])
