@@ -45,3 +45,13 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
 - Educational content only; keep disclaimers and the separation from his employer.
 - Don’t present template summaries or imported MedlinePlus pages as individually reviewed by Dr. Ehsan.
 - Never post, edit or delete anything on his social accounts without his explicit approval.
+
+## Nightly update — December 2, 2026
+- Retired the 2,028 copied MedlinePlus guides (dist/guides/N.html, ~20 MB, frozen since September). Search, the topic library,
+  patient-guides.html and page links now open the live page on medlineplus.gov (labelled "MedlinePlus"). Every old
+  /guides/N.html address 301-redirects to its MedlinePlus page via dist/_redirects; the map is data/medlineplus-guide-redirects.json
+  and scripts/validate-release.py checks it. dist/guides/guide.css stays (404 page and patient-guides.html use it).
+  tools/retire_medlineplus_copies.py did the change; tools/build_home.py and build_blood_topics.py now link to MedlinePlus too.
+- Homepage (EN+ES) no longer claims 1,500+ genes (the directory has 72); Spanish homepage Anemia chip opens anemia-es.html.
+- Idea for a future night (needs Dr. Ehsan's content review): the Start Here step "2. Understand my scan" now opens MedlinePlus's
+  general imaging page; an original EN+ES "understand my scan report" page would serve patients better.
