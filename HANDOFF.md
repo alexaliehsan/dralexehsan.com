@@ -55,3 +55,11 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
 - Homepage (EN+ES) no longer claims 1,500+ genes (the directory has 72); Spanish homepage Anemia chip opens anemia-es.html.
 - Idea for a future night (needs Dr. Ehsan's content review): the Start Here step "2. Understand my scan" now opens MedlinePlus's
   general imaging page; an original EN+ES "understand my scan report" page would serve patients better.
+
+## Nightly update — December 3, 2026
+- second-opinion and help-with-costs (EN/ES) now carry hreflang tags (tools/build_patient_pages.py alt_links()).
+- Removed 5 empty "Moved" stub pages (athlete-injury-center, illustrated-posters, sport-posters, football-learning-guide EN/ES);
+  dist/_redirects 301s them to / or /es.html. The old scripts/ that built them are obsolete; don't rerun them.
+- Homepage Leukemia/Leucemia chip opens blood-disorders(-es).html#blood-cancers (his own CLL/CML/ALL/MDS/myeloma pages).
+  Hub h2s now have ids: cancers, blood-cancers, anemia-and-counts, bleeding-and-clotting. home.css: h2[id] scroll-margin-top.
+- Still open: Spanish versions of aml-guide, genetics, health-guides, books; an original "understand my scan report" page (needs his review).
