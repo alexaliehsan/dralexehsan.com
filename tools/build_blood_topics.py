@@ -283,6 +283,8 @@ GROUPS = [
  (('Anemia and blood counts', 'Anemia y conteos de la sangre'), ['anemia', 'iron-deficiency-anemia', 'vitamin-b12-deficiency', 'hemolytic-anemia', 'neutropenia', 'high-white-blood-cell-count', 'enlarged-spleen']),
  (('Bleeding and clotting', 'Sangrado y coágulos'), ['low-platelets-itp', 'ttp', 'von-willebrand-disease']),
 ]
+# Section anchors on the hub pages (the homepage Leukemia shortcut opens #blood-cancers).
+GROUP_IDS = ['cancers', 'blood-cancers', 'anemia-and-counts', 'bleeding-and-clotting']
 assert sorted(x for _, g in GROUPS for x in g) == sorted(t[0] for t in T)
 
 def ul(items): return '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
@@ -341,7 +343,7 @@ for L in ('en', 'es'):
                  [('aml-guide.html', 'Acute myeloid leukemia (AML)'), ('https://medlineplus.gov/leukemia.html', 'Leukemia'), ('https://medlineplus.gov/lymphoma.html', 'Lymphoma'), ('https://medlineplus.gov/multiplemyeloma.html', 'Myeloma'), ('https://medlineplus.gov/anemia.html', 'Anemia (general)')] if L == 'en' else
                  [('aml-guide.html', 'Leucemia mieloide aguda (en inglés)'), ('patient-guides.html?lang=es&q=leucemia', 'Leucemia'), ('patient-guides.html?lang=es&q=linfoma', 'Linfoma'), ('patient-guides.html?lang=es&q=mieloma', 'Mieloma'), ('patient-guides.html?lang=es&q=anemia', 'Anemia (general)')])) + '</ul>')
     cd = dict(cards)
-    body = ''.join(f'<h2>{names[0 if L == "en" else 1]}</h2><ul class="tgrid">' + ''.join(cd[x] for x in g) + '</ul>' for names, g in GROUPS) + extra + f'<p class="note">{s["review"]}</p>'
+    body = ''.join(f'<h2 id="{gid}">{names[0 if L == "en" else 1]}</h2><ul class="tgrid">' + ''.join(cd[x] for x in g) + '</ul>' for gid, (names, g) in zip(GROUP_IDS, GROUPS)) + extra + f'<p class="note">{s["review"]}</p>'
     (D / hub).write_text(shell(L, hub, ohub, s['hub_title'], s['hub_lead'], s['hub_h1'], s['hub_lead'], body, 'CollectionPage'), encoding='utf-8')
     index_entries.append({'title': s['hub_h1'], 'url': hub, 'language': 'English' if L == 'en' else 'Spanish', 'terms': 'blood disorders hematology anemia platelets clotting bleeding sangre hematologia', 'kind': 'original'})
 

@@ -100,7 +100,7 @@ S = {
     vid_more='More videos on YouTube', train_h='Training & background',
     areas=['Medical oncology', 'Hematology', 'Internal medicine', 'Palliative and hospice care'],
     search_label='Look up a diagnosis, test or medicine', search_ph='e.g. breast cancer, anemia, Rituxan', search_btn='Search',
-    chips=[('breast-cancer.html', 'Breast cancer'), ('5620', 'Leukemia'), ('117', 'Lymphoma'), ('multiple-myeloma.html', 'Myeloma'), ('blood-disorders.html', 'Cancer and blood topics'), ('hemolytic-anemia.html', 'Hemolytic anemia'), ('anemia.html', 'Anemia'), ('1104', 'Scans')],
+    chips=[('breast-cancer.html', 'Breast cancer'), ('blood-disorders.html#blood-cancers', 'Leukemia'), ('117', 'Lymphoma'), ('multiple-myeloma.html', 'Myeloma'), ('blood-disorders.html', 'Cancer and blood topics'), ('hemolytic-anemia.html', 'Hemolytic anemia'), ('anemia.html', 'Anemia'), ('1104', 'Scans')],
     rh_h='Where to find Dr. Ehsan', rh_p='He works on a two-week rhythm.',
     w1='Week one: Los Angeles, in person', w2='Week two: telemedicine from Texas',
     days=['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
@@ -192,7 +192,7 @@ S = {
     vid_more='Más videos en YouTube', train_h='Formación y trayectoria',
     areas=['Oncología médica', 'Hematología', 'Medicina interna', 'Cuidados paliativos y hospicio'],
     search_label='Busque un diagnóstico, prueba o medicamento', search_ph='p. ej. cáncer de mama, anemia, Rituxan', search_btn='Buscar',
-    chips=[('breast-cancer-es.html', 'Cáncer de mama'), ('5620', 'Leucemia'), ('117', 'Linfoma'), ('multiple-myeloma-es.html', 'Mieloma'), ('blood-disorders-es.html', 'Temas de cáncer y sangre'), ('hemolytic-anemia-es.html', 'Anemia hemolítica'), ('anemia-es.html', 'Anemia'), ('1104', 'Estudios de imagen')],
+    chips=[('breast-cancer-es.html', 'Cáncer de mama'), ('blood-disorders-es.html#blood-cancers', 'Leucemia'), ('117', 'Linfoma'), ('multiple-myeloma-es.html', 'Mieloma'), ('blood-disorders-es.html', 'Temas de cáncer y sangre'), ('hemolytic-anemia-es.html', 'Anemia hemolítica'), ('anemia-es.html', 'Anemia'), ('1104', 'Estudios de imagen')],
     rh_h='Dónde encontrar al Dr. Ehsan', rh_p='Trabaja en un ciclo de dos semanas.',
     w1='Semana uno: Los Ángeles, en persona', w2='Semana dos: telemedicina desde Texas',
     days=['Lun', 'Mar', 'Mié', 'Jue', 'Vie'],
@@ -284,7 +284,7 @@ def build(L):
     url = SITE + '/' + ('' if L == 'en' else 'es.html')
     nav = ''.join(f'<a href="{h}">{t}</a>' for h, t in s['nav'])
     lang = f'<a class="lang" href="{s["other"]}" lang="{s["other_lang"]}" hreflang="{s["other_lang"]}">{s["other_label"]}</a>'
-    chips = ''.join(f'<a href="{g if g.endswith(".html") else mp(g, L == 'es')}">{n}</a>' for g, n in s['chips'])
+    chips = ''.join(f'<a href="{g if ".html" in g else mp(g, L == 'es')}">{n}</a>' for g, n in s['chips'])
     days = ''.join(f'<li class="{"d-culver" if i == 4 else "d-downey"}"><b>{d}</b>{s["culver"] if i == 4 else s["downey"]}</li>' for i, d in enumerate(s['days']))
     care = ''.join(f'<a href="{fix(h)}">{svg(I[i])}<h3>{t}</h3><span>{d}</span></a>' for i, h, t, d in s['care'])
     helps = ''.join(f'<a href="{fix(h)}"><i class="tb">{svg(I[i])}</i><div><strong>{t}</strong><span>{d}</span></div></a>' for i, h, t, d in s['help'])
