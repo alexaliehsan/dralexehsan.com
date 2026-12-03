@@ -17,6 +17,12 @@ CSS = """<style>
 @media print{.top,.foot,.noprint{display:none}}
 </style>"""
 
+def alt_links(L, file, other_file):
+    """hreflang links so search engines pair the English and Spanish versions."""
+    en, es = (file, other_file) if L == 'en' else (other_file, file)
+    return (f'<link rel="alternate" hreflang="en" href="{SITE}/{en}"><link rel="alternate" hreflang="es" href="{SITE}/{es}">'
+            f'<link rel="alternate" hreflang="x-default" href="{SITE}/{en}">')
+
 def page(L, file, other, title, desc, h1, lead, body, home, back, legal):
     url = f'{SITE}/{file}'
     return f'''<!doctype html>
@@ -25,6 +31,7 @@ def page(L, file, other, title, desc, h1, lead, body, home, back, legal):
 {GA}
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{H.escape(title)}</title><meta name="description" content="{H.escape(desc)}"><link rel="canonical" href="{url}">
+{alt_links(L, file, other[0])}
 <meta name="theme-color" content="#5b3fa0"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:title" content="{H.escape(title)}"><meta property="og:description" content="{H.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/share-card.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
