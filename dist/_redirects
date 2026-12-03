@@ -4,6 +4,13 @@
 # site answers "not found" for them instead of serving unposted drafts and videos.
 /social/*  /404.html  404!
 
+# Retired athlete pages (December 2026). They had become empty "Moved" pages; send old links home with a real redirect.
+/athlete-injury-center.html  /  301
+/illustrated-posters.html  /  301
+/sport-posters.html  /  301
+/football-learning-guide.html  /  301
+/football-learning-guide-es.html  /es.html  301
+
 # Retired MedlinePlus copies (December 2026): old addresses go to the live MedlinePlus page.
 /guides/1.html  https://medlineplus.gov/hiv.html  301
 /guides/2.html  https://medlineplus.gov/asthma.html  301
