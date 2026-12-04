@@ -26,14 +26,14 @@ L10N = {
    urgent='Get care right away if', ask='Questions to ask your doctor', src='Sources', hub='blood-disorders.html', hub_label='All blood topics',
    hub_title='Cancer and Blood Disorders Explained | Dr. Alex Ehsan, MD, PhD', hub_h1='Cancer and blood disorders, explained simply',
    hub_lead='The conditions Dr. Ehsan sees every day in clinic, in plain words. One page each, to read before or after your visit.',
-   more='More blood and cancer topics', lib='Search all health topics',
+   more='More blood and cancer topics', lib='Search all health topics', lib_url='all-resources.html#library',
    review='Written for Dr. Ehsan’s website in plain language from the sources below. Educational only; it is not medical advice for you and does not create a doctor–patient relationship. Your own care team knows your situation best.',
    legal='General education only. This is Dr. Ehsan’s personal, independent website and has no connection to any of his current or former employers.'),
  'es': dict(back='Volver al inicio', home='es.html', other='English', what='Qué es', signs='Señales y síntomas', tests='Cómo se detecta', treat='Cómo se trata',
    urgent='Busque atención de inmediato si', ask='Preguntas para su médico', src='Fuentes (en inglés)', hub='blood-disorders-es.html', hub_label='Todos los temas de la sangre',
    hub_title='Cáncer y enfermedades de la sangre explicados | Dr. Alex Ehsan, MD, PhD', hub_h1='Cáncer y enfermedades de la sangre, explicados de forma sencilla',
    hub_lead='Las condiciones que el Dr. Ehsan ve todos los días en la clínica, en palabras sencillas. Una página para cada una, para leer antes o después de su cita.',
-   more='Más temas de sangre y cáncer', lib='Buscar todos los temas de salud',
+   more='Más temas de sangre y cáncer', lib='Buscar todos los temas de salud', lib_url='es.html#find',
    review='Escrito para el sitio del Dr. Ehsan en lenguaje sencillo a partir de las fuentes de abajo. Solo educativo; no es un consejo médico para usted y no crea una relación médico–paciente. Su propio equipo médico conoce mejor su situación.',
    legal='Solo educación general. Este es el sitio personal e independiente del Dr. Ehsan y no tiene relación con sus empleadores actuales o anteriores.'),
 }
@@ -332,7 +332,7 @@ for L in ('en', 'es'):
                 f'<h2>{s["ask"]}</h2>' + ul(t['ask']) +
                 f'<h2>{s["src"]}</h2><ul class="src">' + ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{H.escape(n)}</a></li>' for n, u in sources) + '</ul>' +
                 f'<p class="note">{s["review"]}</p>' +
-                f'<p><a href="{s["hub"]}">← {s["hub_label"]}</a> · <a href="all-resources.html#library">{s["lib"]}</a></p>')
+                f'<p><a href="{s["hub"]}">← {s["hub_label"]}</a> · <a href="{s["lib_url"]}">{s["lib"]}</a></p>')
         title = f'{t["title"]} | Dr. Alex Ehsan, MD, PhD'
         (D / f).write_text(shell(L, f, of, title, t['lead'], t['title'], t['lead'], body), encoding='utf-8')
         cards.append((slug, f'<li><a href="{f}"><strong>{t["title"]}</strong><span>{t["lead"]}</span></a></li>'))
