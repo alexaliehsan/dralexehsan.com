@@ -63,3 +63,12 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
 - Homepage Leukemia/Leucemia chip opens blood-disorders(-es).html#blood-cancers (his own CLL/CML/ALL/MDS/myeloma pages).
   Hub h2s now have ids: cancers, blood-cancers, anemia-and-counts, bleeding-and-clotting. home.css: h2[id] scroll-margin-top.
 - Still open: Spanish versions of aml-guide, genetics, health-guides, books; an original "understand my scan report" page (needs his review).
+
+## Nightly update — December 4, 2026
+- Spanish pages now stay in Spanish: the 22 Spanish topic pages' "Buscar todos los temas de salud" opens es.html#find (was the
+  English all-resources library); the Spanish visit guides' header home link opens es.html; cancer-visit-guide-es "Continuar
+  aprendiendo" opens blood-disorders-es.html. Generators updated (build_blood_topics.py lib_url, scripts/build-visit-guides.py).
+- pages-sitemap.xml: all 67 URLs now carry lastmod dates. Run `python3 tools/sitemap_lastmod.py` after changing pages
+  (and after build_blood_topics.py, which rewrites sitemap entries without dates).
+- Still open: English topic pages' "Search all health topics" and the homepage "Health topics" nav still open the legacy
+  all-resources.html library (788 KB script of template summaries); consider pointing them to index.html#find and retiring it.
