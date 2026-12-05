@@ -72,3 +72,13 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
   (and after build_blood_topics.py, which rewrites sitemap entries without dates).
 - Still open: English topic pages' "Search all health topics" and the homepage "Health topics" nav still open the legacy
   all-resources.html library (788 KB script of template summaries); consider pointing them to index.html#find and retiring it.
+
+## Nightly update — December 5, 2026
+- English pages no longer send readers to the legacy all-resources.html template library: the 22 English topic pages'
+  "Search all health topics" (build_blood_topics.py lib_url), aml-guide, genetics, health-guides and 404 search links open
+  index.html#find; cancer-visit-guide "Continue learning" opens blood-disorders.html (#cancers). Those hand-made pages were
+  edited directly (scripts/build-visit-guides.py is legacy; don't rerun it).
+- Homepage "Health topics" menu and footer link (tools/build_home.py) open blood-disorders.html.
+- Still reaching all-resources.html: homepage search "See all results" (home-search.js libraryUrl, ?q=/?category= redirects),
+  homepage footer "Coping with stress and worry" (#mental-health), "Everything on this site", "Sources and review" (#editorial),
+  and the WebSite SearchAction. Retiring it needs a home for the mental-health links and editorial policy first.
