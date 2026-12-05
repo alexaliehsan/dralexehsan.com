@@ -26,7 +26,7 @@ L10N = {
    urgent='Get care right away if', ask='Questions to ask your doctor', src='Sources', hub='blood-disorders.html', hub_label='All blood topics',
    hub_title='Cancer and Blood Disorders Explained | Dr. Alex Ehsan, MD, PhD', hub_h1='Cancer and blood disorders, explained simply',
    hub_lead='The conditions Dr. Ehsan sees every day in clinic, in plain words. One page each, to read before or after your visit.',
-   more='More blood and cancer topics', lib='Search all health topics', lib_url='all-resources.html#library',
+   more='More blood and cancer topics', lib='Search all health topics', lib_url='index.html#find',
    review='Written for Dr. Ehsan’s website in plain language from the sources below. Educational only; it is not medical advice for you and does not create a doctor–patient relationship. Your own care team knows your situation best.',
    legal='General education only. This is Dr. Ehsan’s personal, independent website and has no connection to any of his current or former employers.'),
  'es': dict(back='Volver al inicio', home='es.html', other='English', what='Qué es', signs='Señales y síntomas', tests='Cómo se detecta', treat='Cómo se trata',
