@@ -82,3 +82,15 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
 - Still reaching all-resources.html: homepage search "See all results" (home-search.js libraryUrl, ?q=/?category= redirects),
   homepage footer "Coping with stress and worry" (#mental-health), "Everything on this site", "Sources and review" (#editorial),
   and the WebSite SearchAction. Retiring it needs a home for the mental-health links and editorial policy first.
+
+## Nightly update — December 6, 2026
+- Topic hubs' "More blood and cancer topics": dropped Myeloma and Anemia (general) (his own multiple-myeloma and anemia pages are
+  listed above them); Leukemia/Lymphoma open MedlinePlus directly, and on the Spanish hub open MedlinePlus en español (was the
+  English patient-guides.html search). Change is in tools/build_blood_topics.py.
+- Homepage footer "Coping with stress and worry" / "Estrés y preocupación" opens medlineplus.gov/stress.html (ES: /spanish/stress.html)
+  instead of all-resources.html#mental-health (tools/build_home.py). That gives the mental-health link a home outside all-resources.
+- Sitemap lastmod dates refreshed (Dec 5 changes had been committed after the dates were computed; run sitemap_lastmod.py after committing).
+- Still reaching all-resources.html: homepage search "See all results", footer "Everything on this site"/"Todo el sitio (inglés)",
+  "Sources and review" (#editorial) and the WebSite SearchAction. Next step to retire it: move the editorial note onto the homepage or 404-safe page.
+- Note: scripts/validate-site.mjs and validate-home-runtime.cjs are legacy and fail on the current homepage (before tonight too);
+  scripts/validate-release.py and tools/privacy_check.py are the real checks.
