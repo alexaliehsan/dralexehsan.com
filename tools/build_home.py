@@ -306,7 +306,7 @@ def build(L):
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'Dr. Alex Ehsan, MD, PhD', 'inLanguage': ['en', 'es'],
          'publisher': {'@id': SITE + '/#alex-ehsan'},
-         'potentialAction': {'@type': 'SearchAction', 'target': SITE + '/all-resources.html?q={search_term_string}#library', 'query-input': 'required name=search_term_string'}},
+         'potentialAction': {'@type': 'SearchAction', 'target': SITE + '/patient-guides.html?q={search_term_string}', 'query-input': 'required name=search_term_string'}},
         {'@type': 'Physician', '@id': SITE + '/#alex-ehsan', 'name': 'Dr. Alex Ehsan, MD, PhD', 'url': SITE + '/', 'image': SITE + '/dr-ehsan.jpg', 'knowsLanguage': ['en', 'es', 'fa'],
          'description': 'Medical oncologist, hematologist and internist. Free cancer and blood disorder education in English and Spanish.',
          'medicalSpecialty': ['Oncologic', 'Hematologic', 'PalliativeCare'], 'sameAs': [u for _, u in SOCIAL],

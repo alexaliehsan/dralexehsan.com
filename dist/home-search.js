@@ -3,8 +3,8 @@
   var form = document.getElementById('find'), input = document.getElementById('find-q'), box = document.getElementById('find-results');
   if (!form || !input || !box) return;
   var es = document.documentElement.lang === 'es';
-  var T = es ? { all: 'Ver todos los resultados para', none: 'Sin guías con ese nombre. Buscar en toda la biblioteca:', en: 'Inglés', sp: 'Español', med: 'Medicamento' }
-             : { all: 'See all results for', none: 'No guide with that name. Search the full library for', en: 'English', sp: 'Spanish', med: 'Medicine' };
+  var T = es ? { all: 'Ver todos los resultados para', none: 'Sin guías con ese nombre. Buscar en la biblioteca de guías:', en: 'Inglés', sp: 'Español', med: 'Medicamento' }
+             : { all: 'See all results for', none: 'No guide with that name. Search the guide library for', en: 'English', sp: 'Spanish', med: 'Medicine' };
   var data = null, loading = null;
   var norm = function (s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
   function load() {
@@ -16,7 +16,7 @@
     }));
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function libraryUrl(q) { return 'all-resources.html?q=' + encodeURIComponent(q) + '#library'; }
+  function libraryUrl(q) { return 'patient-guides.html?q=' + encodeURIComponent(q) + '&lang=' + (es ? 'es' : 'en'); }
   function render() {
     var q = input.value.trim(), nq = norm(q);
     if (nq.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
