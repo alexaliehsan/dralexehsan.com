@@ -94,3 +94,12 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
   "Sources and review" (#editorial) and the WebSite SearchAction. Next step to retire it: move the editorial note onto the homepage or 404-safe page.
 - Note: scripts/validate-site.mjs and validate-home-runtime.cjs are legacy and fail on the current homepage (before tonight too);
   scripts/validate-release.py and tools/privacy_check.py are the real checks.
+
+## Nightly update — December 7, 2026
+- Search Console "Excluded by 'noindex' tag" (Dec 3) checked: no sitemap lists a noindex page. sitemap.xml had dated
+  patient-guides-sitemap.xml 2026-10-31 although it was trimmed 2026-11-29; now fixed, and tools/sitemap_lastmod.py keeps
+  child sitemap dates current. Marked FIXED/EXPECTED in data/search-console-alerts.md.
+- Homepage search "See all results" (EN+ES) and the WebSite SearchAction open patient-guides.html?q=…&lang=en|es
+  (10 KB page over the same index) instead of all-resources.html (1 MB). Old ?q=/#section links still go to all-resources.
+- Still reaching all-resources.html: footer "Everything on this site"/"Todo el sitio (inglés)" and "Sources and review"
+  (#editorial). Retiring it needs a short editorial/sources note on another page first.
