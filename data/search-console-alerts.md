@@ -20,3 +20,9 @@ The nightly website task works OPEN items first and marks each FIXED or EXPECTED
   - Alternate/canonical: expected. Netlify "pretty URLs" rewrite internal links to extensionless addresses
     (/medicines), which serve the same page whose canonical is /medicines.html. Canonicals and hreflang are correct.
   - Fixed: es.html (Spanish homepage) was missing from pages-sitemap.xml and was added.
+
+## 2026-12-03 — New reason in a sitemap: Excluded by 'noindex' tag
+- Google's reason: "New reasons prevent pages in a sitemap from being indexed" — some pages listed in a sitemap carry a noindex tag ("Excluded by 'noindex' tag").
+- Example URLs: not listed in the email (see Search Console > Pages > "Excluded by 'noindex' tag").
+- What to check: no sitemap (sitemap.xml and every child sitemap) should list a noindex page; remove noindex pages from sitemaps, or drop noindex if the page should be indexed. Pages changed since the 2026-11-29 check (e.g. new pathway pages, flyer/poster/athlete pages) are the likeliest cause.
+- Status: OPEN
