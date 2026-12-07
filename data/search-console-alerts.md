@@ -25,4 +25,10 @@ The nightly website task works OPEN items first and marks each FIXED or EXPECTED
 - Google's reason: "New reasons prevent pages in a sitemap from being indexed" — some pages listed in a sitemap carry a noindex tag ("Excluded by 'noindex' tag").
 - Example URLs: not listed in the email (see Search Console > Pages > "Excluded by 'noindex' tag").
 - What to check: no sitemap (sitemap.xml and every child sitemap) should list a noindex page; remove noindex pages from sitemaps, or drop noindex if the page should be indexed. Pages changed since the 2026-11-29 check (e.g. new pathway pages, flyer/poster/athlete pages) are the likeliest cause.
-- Status: OPEN
+- Status: FIXED / EXPECTED (checked 2026-12-07).
+  - No sitemap lists a noindex page now: all 67 pages-sitemap.xml URLs and the one patient-guides-sitemap.xml URL
+    (patient-guides.html) are indexable, return a page and are their own canonical.
+  - Likely cause: patient-guides-sitemap.xml listed the 2,028 MedlinePlus copies when they were made noindex (2026-11-29),
+    and the sitemap index still dated that sitemap 2026-10-31, so Google had no signal to re-read the trimmed version.
+    Fixed: sitemap.xml now dates it 2026-11-29; tools/sitemap_lastmod.py keeps child sitemap dates current.
+    The old /guides/N.html addresses now 301 to MedlinePlus, so the count should fall as Google recrawls.

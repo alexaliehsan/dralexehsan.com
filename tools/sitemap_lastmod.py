@@ -55,4 +55,9 @@ index = ROOT / 'dist' / 'sitemap.xml'
 idx = index.read_text(encoding='utf-8')
 idx = re.sub(r'(<loc>https://dralexehsan.com/pages-sitemap.xml</loc><lastmod>)[^<]+(</lastmod>)',
              lambda m: m.group(1) + newest + m.group(2), idx)
+# Other child sitemaps get the date their own file last changed, so Google re-reads them.
+def child_date(m):
+    d = last_changed('dist/' + m.group(2))
+    return m.group(1) + (d if d and d > m.group(3) else m.group(3)) + m.group(4)
+idx = re.sub(r'(<loc>https://dralexehsan.com/((?!pages-)[a-z-]+sitemap\.xml)</loc><lastmod>)([^<]+)(</lastmod>)', child_date, idx)
 index.write_text(idx, encoding='utf-8')
