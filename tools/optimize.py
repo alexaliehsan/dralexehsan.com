@@ -252,8 +252,8 @@ if '.lang-switch' not in c:
     open(css, 'w', encoding='utf-8').write(c)
 
 # medical-library.js renders poster thumbnails with JS
-ml = f'{D}/medical-library.js'
-j = open(ml, encoding='utf-8').read()
+ml = f'{D}/medical-library.js'  # retired December 2026; kept only if it ever returns
+j = open(ml, encoding='utf-8').read() if os.path.exists(ml) else ''
 old = 'src="${specific.image}"'
 if old in j:
     j = j.replace(old, 'src="${specific.image.replace(/^posters\\/([^/]+)\\.(png|webp)$/,\'posters/thumbs/$1.webp\')}" decoding="async"')

@@ -89,14 +89,11 @@
     io.observe(postsBox);
   }
 
-  /* Old links to sections that moved (e.g. /#mental-health) go to the full resource page. */
-  function legacy() {
-    var id = decodeURIComponent(location.hash.slice(1));
-    if (id && !document.getElementById(id) && !/^find/.test(id)) location.replace('all-resources.html' + location.search + location.hash);
+  /* Old search links (/?q=...) open the patient guide search. Old section links (/#...) simply stay on the homepage. */
+  if (/[?&]q=/.test(location.search) && !location.hash) {
+    var oq = new URLSearchParams(location.search).get('q') || '';
+    location.replace('patient-guides.html?q=' + encodeURIComponent(oq) + '&lang=' + (document.documentElement.lang === 'es' ? 'es' : 'en'));
   }
-  legacy();
-  window.addEventListener('hashchange', legacy);
-  if (/[?&](q|category)=/.test(location.search) && !location.hash) location.replace('all-resources.html' + location.search + '#library');
 
   /* Quick-question links open their answer. */
   function openFaq() { var d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; }

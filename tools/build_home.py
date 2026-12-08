@@ -107,7 +107,7 @@ S = {
     downey='Downey', culver='Culver City', tele='Video visits — your clinic sets the time',
     confirm='Your clinic confirms which week, place and visit type applies to you. Please call before you travel.',
     care_h='How Dr. Ehsan can help', care_p='Four areas of training and practice, one approach: explain everything, and decide together.',
-    care=[('ribbon', 'all-resources.html?category=Cancer#library', 'Cancer care', 'Diagnosis, treatment plans, immunotherapy and chemotherapy, and life after treatment.'),
+    care=[('ribbon', 'blood-disorders.html#cancers', 'Cancer care', 'Diagnosis, treatment plans, immunotherapy and chemotherapy, and life after treatment.'),
           ('drop', 'blood-disorders.html', 'Blood disorders', 'Anemia, clotting problems, leukemia, lymphoma, myeloma and abnormal blood counts.'),
           ('steth', 'health-guides.html', 'Internal medicine', 'Whole-person care, including blood pressure, diabetes and the health problems that come with cancer.'),
           ('hands', 'guides/4823.html', 'Palliative & hospice care', 'Relief from pain and symptoms at any stage, and support for families when it matters most.')],
@@ -144,7 +144,7 @@ S = {
     hosp='Fellow of the American College of Physicians (FACP). Hospital affiliations: Palmdale Regional Medical Center, PIH Health Downey Hospital, PIH Health Whittier Hospital, Providence Holy Cross Medical Center, Northridge Hospital Medical Center and Henry Mayo Newhall Hospital.',
     foot_about='Free medical education in English and Spanish. No advertising.',
     foot_h1='Patients', foot_l1=[('medicines.html', 'Cancer medicines A–Z'), ('#faq', 'Common questions'), ('second-opinion.html', 'Second opinions'), ('help-with-costs.html', 'Help with costs and rides'), ('flyer.html', 'Printable flyer with QR code'), ('cancer-visit-guide.html', 'Prepare for your visit'), ('patient-guides.html', 'Patient guide library'), ('blood-disorders.html', 'Cancer and blood topics'), ('es.html', 'En español')],
-    foot_h2='More', foot_l2=[('genetics.html', 'Genes and genetic testing'), ('https://medlineplus.gov/stress.html', 'Coping with stress and worry'), ('health-guides.html', 'Health explainers'), ('social-updates.html', 'All social media posts'), ('all-resources.html', 'Everything on this site'), ('all-resources.html#editorial', 'Sources and review')],
+    foot_h2='More', foot_l2=[('genetics.html', 'Genes and genetic testing'), ('https://medlineplus.gov/stress.html', 'Coping with stress and worry'), ('health-guides.html', 'Health explainers'), ('social-updates.html', 'All social media posts'), ('#sources', 'Sources and review')],
     qa_h='Patients often ask', qa_p='Quick answers to the questions Dr. Ehsan hears most.', qa_more='Cancer medicines A to Z',
     qa_top=[1, 2, 4, 8],
     faq_h='Common questions', faq_p='Plain answers for patients and families. Your own care team knows your situation best.',
@@ -158,6 +158,7 @@ S = {
          ('Is palliative care the same as hospice?', 'No. Palliative care is extra support for pain and symptoms at any stage, even alongside treatment meant to cure. Hospice is comfort-focused care when treatment is no longer helping. <a href="guides/4823.html">Learn about palliative care</a>.'),
          ('Should I ask about clinical trials?', 'Yes. A clinical trial may offer a newer treatment with close follow-up. Ask your oncologist whether one fits your cancer and stage. You can also search <a href="https://clinicaltrials.gov/" target="_blank" rel="noopener">ClinicalTrials.gov</a>.'),
          ('Is my cancer inherited?', 'Most cancers are not inherited, but some run in families. If close relatives had cancer — especially at a young age — ask about genetic counseling and testing. <a href="genetics.html">Look up a gene</a>.')],
+    sources='<strong>Sources and review.</strong> Dr. Ehsan’s topic pages are written in plain language from public sources such as the National Cancer Institute, NIH, CDC and MedlinePlus, which are listed at the end of each page. They are starting points for talking with your care team, not treatment plans. Links to other organizations open their own websites; those organizations do not endorse this site.',
     sched='For appointments, please contact your clinic. This website can’t schedule visits or answer personal medical questions.',
     legal='This website is for general education and does not replace advice from your own doctor. It is Dr. Ehsan’s personal, independent website and has no connection to any of his current or former employers: it is not affiliated with, sponsored, reviewed or endorsed by them, and the views here are his own. Using it does not create a doctor–patient relationship.',
     portrait_cap='Medical oncology, hematology and internal medicine',
@@ -199,7 +200,7 @@ S = {
     downey='Downey', culver='Culver City', tele='Citas por video; su clínica fija la hora',
     confirm='Su clínica le confirma la semana, el lugar y el tipo de cita. Llame antes de viajar.',
     care_h='Cómo le puede ayudar el Dr. Ehsan', care_p='Cuatro áreas de formación y práctica, un mismo enfoque: explicarlo todo y decidir juntos.',
-    care=[('ribbon', 'all-resources.html?category=Cancer&lang=es#library', 'Cáncer', 'Diagnóstico, plan de tratamiento, inmunoterapia, quimioterapia y la vida después del tratamiento.'),
+    care=[('ribbon', 'blood-disorders-es.html#cancers', 'Cáncer', 'Diagnóstico, plan de tratamiento, inmunoterapia, quimioterapia y la vida después del tratamiento.'),
           ('drop', 'blood-disorders-es.html', 'Enfermedades de la sangre', 'Anemia, coágulos, leucemia, linfoma, mieloma y conteos sanguíneos anormales.'),
           ('steth', 'guides/1851.html', 'Medicina interna', 'Atención integral: presión arterial, diabetes y los problemas de salud que acompañan al cáncer.'),
           ('hands', 'guides/4824.html', 'Cuidados paliativos y hospicio', 'Alivio del dolor y los síntomas en cualquier etapa, y apoyo a la familia cuando más importa.')],
@@ -236,7 +237,7 @@ S = {
     hosp='Fellow del American College of Physicians (FACP). Afiliaciones hospitalarias: Palmdale Regional Medical Center, PIH Health Downey Hospital, PIH Health Whittier Hospital, Providence Holy Cross Medical Center, Northridge Hospital Medical Center y Henry Mayo Newhall Hospital.',
     foot_about='Educación médica gratuita en español e inglés. Sin publicidad.',
     foot_h1='Pacientes', foot_l1=[('medicines-es.html', 'Medicamentos de la A a la Z'), ('#faq', 'Preguntas frecuentes'), ('second-opinion-es.html', 'Segunda opinión'), ('help-with-costs-es.html', 'Ayuda con costos y transporte'), ('flyer-es.html', 'Volante para imprimir con código QR'), ('cancer-visit-guide-es.html', 'Prepare su consulta'), ('visit-guides-es.html', 'Guías en español'), ('patient-guides.html?lang=es', 'Biblioteca de guías'), ('index.html', 'In English')],
-    foot_h2='Más', foot_l2=[('cdh1-guide-es.html', 'Genética: CDH1'), ('https://medlineplus.gov/spanish/stress.html', 'Estrés y preocupación'), ('social-updates.html', 'Publicaciones en redes'), ('all-resources.html', 'Todo el sitio (inglés)')],
+    foot_h2='Más', foot_l2=[('cdh1-guide-es.html', 'Genética: CDH1'), ('https://medlineplus.gov/spanish/stress.html', 'Estrés y preocupación'), ('social-updates.html', 'Publicaciones en redes'), ('#sources', 'Fuentes')],
     qa_h='Lo que más preguntan los pacientes', qa_p='Respuestas rápidas a las preguntas que más escucha el Dr. Ehsan.', qa_more='Medicamentos de la A a la Z',
     qa_top=[1, 2, 4, 8],
     faq_h='Preguntas frecuentes', faq_p='Respuestas sencillas para pacientes y familias. Su propio equipo médico conoce mejor su situación.',
@@ -250,6 +251,7 @@ S = {
          ('¿Los cuidados paliativos son lo mismo que el hospicio?', 'No. Los cuidados paliativos son apoyo extra para el dolor y los síntomas en cualquier etapa, incluso junto con un tratamiento para curar. El hospicio es atención centrada en la comodidad cuando el tratamiento ya no ayuda. <a href="guides/4824.html">Más sobre cuidados paliativos</a>.'),
          ('¿Debo preguntar por los estudios clínicos?', 'Sí. Un estudio clínico puede ofrecer un tratamiento más nuevo con seguimiento cercano. Pregunte a su oncólogo si alguno es adecuado para su tipo y etapa de cáncer. También puede buscar en <a href="https://clinicaltrials.gov/" target="_blank" rel="noopener">ClinicalTrials.gov</a> (en inglés).'),
          ('¿Mi cáncer es hereditario?', 'La mayoría de los cánceres no se heredan, pero algunos se dan en familias. Si familiares cercanos tuvieron cáncer, sobre todo a una edad joven, pregunte por la consejería y las pruebas genéticas. <a href="cdh1-guide-es.html">Ejemplo: qué significa un resultado de CDH1</a>.')],
+    sources='<strong>Fuentes y revisión.</strong> Las páginas de temas del Dr. Ehsan están escritas en lenguaje sencillo a partir de fuentes públicas como el Instituto Nacional del Cáncer, los NIH, los CDC y MedlinePlus, que aparecen al final de cada página. Son un punto de partida para hablar con su equipo médico, no un plan de tratamiento. Los enlaces a otras organizaciones abren sus propios sitios; esas organizaciones no respaldan este sitio.',
     sched='Para citas, comuníquese con su clínica. Este sitio no puede programar citas ni responder preguntas médicas personales.',
     legal='Este sitio es solo para educación general y no reemplaza el consejo de su propio médico. Es el sitio personal e independiente del Dr. Ehsan y no tiene ninguna relación con sus empleadores actuales o anteriores: no está afiliado, patrocinado, revisado ni respaldado por ellos, y las opiniones son suyas. Usarlo no crea una relación médico-paciente.',
     portrait_cap='Oncología médica, hematología y medicina interna',
@@ -406,6 +408,7 @@ def build(L):
 <div><h2>{s['foot_h1']}</h2><ul>{fl(s['foot_l1'])}</ul></div>
 <div><h2>{s['foot_h2']}</h2><ul>{fl(s['foot_l2'])}</ul></div>
 </div>
+<p class="sched" id="sources">{s['sources']}</p>
 <p class="sched" id="schedule"><span id="where"></span><span id="appointments"></span>{s['sched']}</p>
 <p class="legal">{s['legal']} © <span id="yr">2026</span> Alex Ehsan.</p>
 </div></footer>

@@ -66,7 +66,7 @@ home=(root/'index.html').read_text()
 for required in ['google-site-verification','G-W67KPLQPDR','not affiliated']:
     assert required in home, required
 # The clinic schedule is the employer's responsibility and is not published on this site.
-for page in ['index.html','es.html','all-resources.html']:
+for page in ['index.html','es.html']:
     text=(root/page).read_text()
     for banned in ['Culver City','telemedicine from Texas','telemedicina desde Texas','every other week']:
         assert banned not in text, (page, banned)

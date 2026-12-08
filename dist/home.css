@@ -220,3 +220,4 @@ p{margin:0 0 1em}
 
 /* Keep linked section headings visible below the sticky header */
 h2[id]{scroll-margin-top:110px}
+.foot #sources + .sched{margin-top:12px}
