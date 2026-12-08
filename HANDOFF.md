@@ -103,3 +103,12 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
   (10 KB page over the same index) instead of all-resources.html (1 MB). Old ?q=/#section links still go to all-resources.
 - Still reaching all-resources.html: footer "Everything on this site"/"Todo el sitio (inglés)" and "Sources and review"
   (#editorial). Retiring it needs a short editorial/sources note on another page first.
+
+## Nightly update — December 8, 2026
+- Retired all-resources.html (legacy template library) and medical-library.js (~1 MB together). /all-resources.html 301s to
+  patient-guides.html (Netlify keeps ?q=). Homepage /?q= links now open patient-guides.html?q=…&lang=en|es; unknown /#section
+  links just stay on the homepage (home-search.js). Footer "Everything on this site"/"Todo el sitio (inglés)" removed;
+  "Sources and review"/"Fuentes" opens a short sources note in the homepage footer (#sources, tools/build_home.py `sources`).
+- Removed dist/illustrations/ (506 generated topic illustrations, 5 MB) and homepage-paths.js/css: only all-resources used them.
+  /illustrations/* 301s to /. scripts that built them (expand-to-500-depictions.mjs etc.) are obsolete.
+- Still unused: dist/videos/*.mp4 (3 files, 2 MB, linked from no page). Left in place; decide later whether to show or remove.
