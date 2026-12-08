@@ -13,6 +13,8 @@
 
 # Retired legacy template library (December 2026). Netlify keeps ?q= search terms on the redirect.
 /all-resources.html  /patient-guides.html  301
+# Its 506 generated topic illustrations (and homepage-paths.js/css) were used only by that page.
+/illustrations/*  /  301
 
 # Retired MedlinePlus copies (December 2026): old addresses go to the live MedlinePlus page.
 /guides/1.html  https://medlineplus.gov/hiv.html  301
