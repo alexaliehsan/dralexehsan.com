@@ -112,3 +112,14 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
 - Removed dist/illustrations/ (506 generated topic illustrations, 5 MB) and homepage-paths.js/css: only all-resources used them.
   /illustrations/* 301s to /. scripts that built them (expand-to-500-depictions.mjs etc.) are obsolete.
 - Still unused: dist/videos/*.mp4 (3 files, 2 MB, linked from no page). Left in place; decide later whether to show or remove.
+
+## Debug pass — December 8, 2026 (late evening)
+- Live check of dralexehsan.com: all 68 pages and 82 internal links return 200; no console errors on the homepage
+  or patient guide library; search works ("hemolytic anemia", "lymphoma" tested).
+- Removed five validators that only tested retired content (medical-library.js, poster galleries, MedlinePlus copies):
+  validate-site.mjs, validate-home-runtime.cjs, validate-injury-posters.mjs, validate-poster-navigation.mjs,
+  validate-approved-poster-review.py.
+- validate-genetics.mjs now matches the curated 72-gene directory; validate-patient-guides.py now checks the new index
+  (original pages exist locally, MedlinePlus entries link to https://medlineplus.gov). All remaining validators pass.
+- Content gap for a future night (needs Dr. Ehsan's review before publishing): no original pages yet for lymphoma,
+  blood clots (DVT/PE) or sickle cell disease; search sends those to MedlinePlus.
