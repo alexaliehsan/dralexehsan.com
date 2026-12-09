@@ -123,3 +123,13 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
   (original pages exist locally, MedlinePlus entries link to https://medlineplus.gov). All remaining validators pass.
 - Content gap for a future night (needs Dr. Ehsan's review before publishing): no original pages yet for lymphoma,
   blood clots (DVT/PE) or sickle cell disease; search sends those to MedlinePlus.
+
+## Nightly update — December 9, 2026
+- Independence statement ("personal, independent website ... no connection to any of his current or former employers",
+  same wording as the topic pages) added to the 11 pages that lacked it: visit, cancer-visit and CDH1 guides (EN/ES),
+  genetics, aml-guide, health-guides, patient-guides, social-updates. Flyers (print, noindex) and 404 still don't carry it.
+- patient-guides.html?lang=es and social-updates.html?lang=es now switch the whole interface to Spanish (lang="es", header
+  link to es.html, labels, counts; social dates shown day/month/year). Spanish homepage footer "Publicaciones en redes"
+  now opens social-updates.html?lang=es (tools/build_home.py). Social search ignores accents and matches several words.
+- Still open: Spanish versions of aml-guide, genetics, health-guides, books; original scan-report and lymphoma/DVT/sickle cell
+  pages (need Dr. Ehsan's review); dist/videos/*.mp4 still unlinked.
