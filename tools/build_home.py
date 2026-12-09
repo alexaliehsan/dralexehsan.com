@@ -237,7 +237,7 @@ S = {
     hosp='Fellow del American College of Physicians (FACP). Afiliaciones hospitalarias: Palmdale Regional Medical Center, PIH Health Downey Hospital, PIH Health Whittier Hospital, Providence Holy Cross Medical Center, Northridge Hospital Medical Center y Henry Mayo Newhall Hospital.',
     foot_about='Educación médica gratuita en español e inglés. Sin publicidad.',
     foot_h1='Pacientes', foot_l1=[('medicines-es.html', 'Medicamentos de la A a la Z'), ('#faq', 'Preguntas frecuentes'), ('second-opinion-es.html', 'Segunda opinión'), ('help-with-costs-es.html', 'Ayuda con costos y transporte'), ('flyer-es.html', 'Volante para imprimir con código QR'), ('cancer-visit-guide-es.html', 'Prepare su consulta'), ('visit-guides-es.html', 'Guías en español'), ('patient-guides.html?lang=es', 'Biblioteca de guías'), ('index.html', 'In English')],
-    foot_h2='Más', foot_l2=[('cdh1-guide-es.html', 'Genética: CDH1'), ('https://medlineplus.gov/spanish/stress.html', 'Estrés y preocupación'), ('social-updates.html', 'Publicaciones en redes'), ('#sources', 'Fuentes')],
+    foot_h2='Más', foot_l2=[('cdh1-guide-es.html', 'Genética: CDH1'), ('https://medlineplus.gov/spanish/stress.html', 'Estrés y preocupación'), ('social-updates.html?lang=es', 'Publicaciones en redes'), ('#sources', 'Fuentes')],
     qa_h='Lo que más preguntan los pacientes', qa_p='Respuestas rápidas a las preguntas que más escucha el Dr. Ehsan.', qa_more='Medicamentos de la A a la Z',
     qa_top=[1, 2, 4, 8],
     faq_h='Preguntas frecuentes', faq_p='Respuestas sencillas para pacientes y familias. Su propio equipo médico conoce mejor su situación.',
