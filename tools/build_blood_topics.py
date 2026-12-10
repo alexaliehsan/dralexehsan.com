@@ -287,6 +287,34 @@ GROUPS = [
 GROUP_IDS = ['cancers', 'blood-cancers', 'anemia-and-counts', 'bleeding-and-clotting']
 assert sorted(x for _, g in GROUPS for x in g) == sorted(t[0] for t in T)
 
+# Spanish pages: one trusted page to read next in Spanish (all URLs checked December 10, 2026).
+MP_ES = 'https://medlineplus.gov/spanish/'
+ES_MORE = {
+ 'breast-cancer': ('MedlinePlus en español: Cáncer de mama', MP_ES + 'breastcancer.html'),
+ 'colon-cancer': ('MedlinePlus en español: Cáncer del colon y del recto', MP_ES + 'colorectalcancer.html'),
+ 'lung-cancer': ('MedlinePlus en español: Cáncer de pulmón', MP_ES + 'lungcancer.html'),
+ 'mds': ('MedlinePlus en español: Síndrome mielodisplásico', MP_ES + 'myelodysplasticsyndromes.html'),
+ 'mgus': ('Diccionario del NCI: Gammapatía monoclonal de significado incierto', 'https://www.cancer.gov/espanol/publicaciones/diccionarios/diccionario-cancer/def/gammapatia-monoclonal-de-significado-incierto'),
+ 'multiple-myeloma': ('MedlinePlus en español: Mieloma múltiple', MP_ES + 'multiplemyeloma.html'),
+ 'cll': ('MedlinePlus en español: Leucemia linfocítica crónica', MP_ES + 'chroniclymphocyticleukemia.html'),
+ 'cml': ('MedlinePlus en español: Leucemia mielógena crónica', MP_ES + 'chronicmyeloidleukemia.html'),
+ 'all': ('MedlinePlus en español: Leucemia linfocítica aguda', MP_ES + 'acutelymphocyticleukemia.html'),
+ 'myelofibrosis': ('MedlinePlus en español: Mielofibrosis', MP_ES + 'ency/article/000531.htm'),
+ 'polycythemia-vera': ('MedlinePlus en español: Policitemia vera', MP_ES + 'ency/article/000589.htm'),
+ 'essential-thrombocythemia': ('MedlinePlus en español: Trombocitemia esencial', MP_ES + 'ency/article/000543.htm'),
+ 'anemia': ('MedlinePlus en español: Anemia', MP_ES + 'anemia.html'),
+ 'iron-deficiency-anemia': ('MedlinePlus en español: Anemia ferropénica', MP_ES + 'ency/article/000584.htm'),
+ 'vitamin-b12-deficiency': ('MedlinePlus en español: Anemia por deficiencia de vitamina B12', MP_ES + 'ency/article/000574.htm'),
+ 'hemolytic-anemia': ('MedlinePlus en español: Anemia hemolítica', MP_ES + 'ency/article/000571.htm'),
+ 'neutropenia': ('Instituto Nacional del Cáncer: Infección y neutropenia', 'https://www.cancer.gov/espanol/cancer/tratamiento/efectos-secundarios/infecciones'),
+ 'high-white-blood-cell-count': ('MedlinePlus en español: Conteo de glóbulos blancos', MP_ES + 'pruebas-de-laboratorio/conteo-de-globulos-blancos/'),
+ 'enlarged-spleen': ('MedlinePlus en español: Esplenomegalia (bazo agrandado)', MP_ES + 'ency/article/003276.htm'),
+ 'low-platelets-itp': ('MedlinePlus en español: Púrpura trombocitopénica inmune (PTI)', MP_ES + 'ency/article/000535.htm'),
+ 'ttp': ('MedlinePlus en español: Púrpura trombocitopénica trombótica', MP_ES + 'ency/article/000552.htm'),
+ 'von-willebrand-disease': ('MedlinePlus en español: Enfermedad de von Willebrand', MP_ES + 'ency/article/000544.htm'),
+}
+assert sorted(ES_MORE) == sorted(t[0] for t in T)
+
 def ul(items): return '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 
 def shell(L, file, other_file, title, desc, h1, lead, body, page_type='MedicalWebPage'):
@@ -330,6 +358,7 @@ for L in ('en', 'es'):
                 f'<h2>{s["treat"]}</h2>' + ul(t['treat']) +
                 f'<div class="urgent"><h2 style="margin-top:4px">{s["urgent"]}</h2>' + ul(t['urgent']) + '</div>' +
                 f'<h2>{s["ask"]}</h2>' + ul(t['ask']) +
+                (f'<h2>Más información en español</h2><ul class="src"><li><a href="{ES_MORE[slug][1]}" target="_blank" rel="noopener">{H.escape(ES_MORE[slug][0])}</a></li></ul>' if L == 'es' else '') +
                 f'<h2>{s["src"]}</h2><ul class="src">' + ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{H.escape(n)}</a></li>' for n, u in sources) + '</ul>' +
                 f'<p class="note">{s["review"]}</p>' +
                 f'<p><a href="{s["hub"]}">← {s["hub_label"]}</a> · <a href="{s["lib_url"]}">{s["lib"]}</a></p>')
