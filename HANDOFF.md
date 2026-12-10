@@ -133,3 +133,14 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
   now opens social-updates.html?lang=es (tools/build_home.py). Social search ignores accents and matches several words.
 - Still open: Spanish versions of aml-guide, genetics, health-guides, books; original scan-report and lymphoma/DVT/sickle cell
   pages (need Dr. Ehsan's review); dist/videos/*.mp4 still unlinked.
+
+## Nightly update — December 10, 2026
+- Source-link check of the 22 topic pages (EN/ES): MGUS cited MedlinePlus ency 000608, which is meningococcal meningitis; now the
+  NCI dictionary MGUS entry. NHLBI hemolytic anemia, pernicious anemia, polycythemia vera and von Willebrand pages were 404;
+  replaced with current NHLBI/MedlinePlus pages (tools/build_blood_topics.py). CDC and NIH ODS links answer 403 to scripts
+  (bot block), not checked in a browser; left as is.
+- Spanish topic pages now show "Más información en español" with one MedlinePlus/NCI Spanish page each (ES_MORE in
+  build_blood_topics.py; all 22 returned 200 on Dec 10).
+- 404 page is bilingual (Spanish block links es.html, not visit-guides-es) and carries the independence statement.
+- Still open: dist/videos/*.mp4 unlinked; Spanish aml-guide/genetics/health-guides/books; original scan-report, lymphoma,
+  DVT and sickle cell pages (need Dr. Ehsan's review).
