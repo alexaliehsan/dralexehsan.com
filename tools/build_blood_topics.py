@@ -44,7 +44,7 @@ T = []  # (slug, terms, sources, en dict, es dict)
 def topic(slug, terms, sources, en, es): T.append((slug, terms, sources, en, es))
 
 topic('hemolytic-anemia', 'hemolytic anemia hemolysis hemolisis anemia hemolitica AIHA autoimmune hemolytic anemia warm cold agglutinin Coombs DAT direct antiglobulin LDH haptoglobin reticulocyte bilirubin G6PD spherocytosis',
- [('NHLBI: Hemolytic anemia', NHLBI + '/hemolytic-anemia'), ('MedlinePlus: Hemolytic anemia', 'https://medlineplus.gov/ency/article/000571.htm')],
+ [('NHLBI: Hemolytic anemia', NHLBI + '/anemia/hemolytic-anemia'), ('MedlinePlus: Hemolytic anemia', 'https://medlineplus.gov/ency/article/000571.htm')],
  dict(title='Hemolytic anemia', lead='When red blood cells are destroyed faster than the body can replace them.',
   what=['Red blood cells normally live about 120 days. In hemolytic anemia they break down early, so the blood carries less oxygen.',
         'It can be <b>inherited</b> (such as sickle cell disease, thalassemia, hereditary spherocytosis or G6PD deficiency) or <b>acquired</b> later in life. Acquired causes include the immune system attacking red cells (autoimmune hemolytic anemia, sometimes linked to lymphoma or CLL), some medicines, infections, artificial heart valves, and conditions that form tiny clots, such as TTP.'],
@@ -82,7 +82,7 @@ topic('iron-deficiency-anemia', 'iron deficiency anemia low iron ferritin anemia
   ask=['¿Por qué me falta hierro?', '¿Necesito colonoscopia o endoscopia?', '¿Pastillas o hierro por vena, y por cuánto tiempo?', '¿Cuándo vuelven a medir mi ferritina?']))
 
 topic('vitamin-b12-deficiency', 'vitamin B12 deficiency cobalamin pernicious anemia macrocytic megaloblastic folate deficiency metformin numbness deficiencia de vitamina B12 anemia perniciosa',
- [('NIH Office of Dietary Supplements: Vitamin B12', 'https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/'), ('NHLBI: Pernicious anemia', NHLBI + '/anemia/pernicious-anemia')],
+ [('NIH Office of Dietary Supplements: Vitamin B12', 'https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/'), ('NHLBI: Vitamin B12-deficiency anemia', NHLBI + '/anemia/vitamin-b12-deficiency-anemia')],
  dict(title='Vitamin B12 deficiency', lead='A common, treatable cause of anemia and nerve problems.',
   what=['Vitamin B12 is needed to make red blood cells and keep nerves healthy. Low B12 causes large red cells (macrocytic anemia) and can damage nerves if it goes on too long.',
         'Causes include pernicious anemia (the immune system blocks B12 absorption), stomach or bowel surgery, long-term use of metformin or acid-reducing medicines, older age and a vegan diet without supplements.'],
@@ -139,7 +139,7 @@ topic('ttp', 'TTP thrombotic thrombocytopenic purpura ADAMTS13 plasma exchange c
   ask=['¿Cuál fue mi nivel de ADAMTS13?', '¿Cuáles son las señales de que vuelve?', '¿Con qué frecuencia revisarán mis conteos al salir del hospital?']))
 
 topic('von-willebrand-disease', 'von Willebrand disease VWD bleeding disorder heavy periods nosebleeds desmopressin DDAVP enfermedad de von Willebrand trastorno de sangrado',
- [('NHLBI: Von Willebrand disease', NHLBI + '/von-willebrand-disease'), ('CDC: Von Willebrand disease', 'https://www.cdc.gov/von-willebrand/about/')],
+ [('NHLBI: Bleeding disorders, including von Willebrand disease', NHLBI + '/bleeding-disorders'), ('CDC: Von Willebrand disease', 'https://www.cdc.gov/von-willebrand/about/')],
  dict(title='Von Willebrand disease', lead='The most common inherited bleeding disorder, and often missed for years.',
   what=['Von Willebrand factor is a protein that helps platelets stick and form a clot. When it is low or does not work well, bleeding lasts longer.',
         'It affects men and women, but women often notice it first because of heavy periods. Many people do not know they have it.'],
@@ -158,7 +158,7 @@ topic('von-willebrand-disease', 'von Willebrand disease VWD bleeding disorder he
   ask=['¿Qué tipo de enfermedad de von Willebrand tengo?', '¿Deben hacerse pruebas mis familiares?', '¿Cuál es mi plan para cirugía, dentista o parto?']))
 
 topic('polycythemia-vera', 'polycythemia vera PV high hemoglobin high hematocrit JAK2 phlebotomy myeloproliferative neoplasm MPN policitemia vera hemoglobina alta',
- [('NCI: Chronic myeloproliferative neoplasms (PDQ)', 'https://www.cancer.gov/types/myeloproliferative/patient/chronic-treatment-pdq'), ('NHLBI: Polycythemia vera', NHLBI + '/polycythemia-vera')],
+ [('NCI: Chronic myeloproliferative neoplasms (PDQ)', 'https://www.cancer.gov/types/myeloproliferative/patient/chronic-treatment-pdq'), ('MedlinePlus: Polycythemia vera', 'https://medlineplus.gov/ency/article/000589.htm')],
  dict(title='Polycythemia vera', lead='A slow-growing blood cancer that makes too many red blood cells.',
   what=['Polycythemia vera (PV) is a myeloproliferative neoplasm: the bone marrow makes too many red cells, and often too many platelets and white cells. Thick blood raises the risk of blood clots.',
         'Almost everyone with PV has a change in the JAK2 gene. Many people live for decades with good care. Not every high hemoglobin is PV; smoking, sleep apnea and testosterone are common causes.'],
@@ -215,7 +215,7 @@ topic('myelofibrosis', 'myelofibrosis MF scarring bone marrow JAK inhibitor ruxo
   ask=['¿Cuál es mi puntaje de riesgo?', '¿Soy candidato a trasplante de células madre?', '¿Qué inhibidor de JAK va con mis conteos?']))
 
 topic('mgus', 'MGUS monoclonal gammopathy of undetermined significance M protein M-spike SPEP free light chains smoldering myeloma gammapatia monoclonal',
- [('NCI: Plasma cell neoplasms (PDQ)', 'https://www.cancer.gov/types/myeloma/patient/myeloma-treatment-pdq'), ('MedlinePlus: MGUS', 'https://medlineplus.gov/ency/article/000608.htm')],
+ [('NCI: Plasma cell neoplasms (PDQ)', 'https://www.cancer.gov/types/myeloma/patient/myeloma-treatment-pdq'), ('NCI Dictionary: Monoclonal gammopathy of undetermined significance', 'https://www.cancer.gov/publications/dictionaries/cancer-terms/def/monoclonal-gammopathy-of-undetermined-significance')],
  dict(title='MGUS', lead='A common, usually harmless blood finding that needs follow-up, not treatment.',
   what=['MGUS (monoclonal gammopathy of undetermined significance) means a small amount of an abnormal protein, called an M protein, is found in the blood. It is made by a small group of plasma cells.',
         'It is common after age 50, causes no symptoms and is not cancer. About 1 in 100 people with MGUS each year go on to develop multiple myeloma or a related disease, so it is checked over time.'],
