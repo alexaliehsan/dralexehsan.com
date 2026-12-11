@@ -144,3 +144,14 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
 - 404 page is bilingual (Spanish block links es.html, not visit-guides-es) and carries the independence statement.
 - Still open: dist/videos/*.mp4 unlinked; Spanish aml-guide/genetics/health-guides/books; original scan-report, lymphoma,
   DVT and sickle cell pages (need Dr. Ehsan's review).
+
+## Nightly update — December 11, 2026
+- Social library: 30 public posts from Dec 6–11 (Facebook, Instagram, TikTok, YouTube) added from Metricool per-post analytics
+  (now 1,610). New tools/import_social.py merges rows [date, caption, url] per platform into dist/social-posts.json:
+  de-duplicates by URL, strips hashtags/reference lists and TikTok tracking parameters, caps captions at 420 chars.
+  Metricool fields used: IGRE01/03/06 (reels), IGPO01/03/06, TKPO01/05/03, FBPO01/03/06, YTVP01/17/05. X, LinkedIn and
+  Threads are not in Metricool; those still come from other sources.
+- Removed dist/videos/ (3 unlinked MP4s, 2 MB); /videos/* 301s to social-updates.html.
+- Phone-width check (375 px) of all 69 pages: no sideways scroll, no script errors, no missing local files.
+- Still open: Spanish aml-guide/genetics/health-guides/books; original scan-report, lymphoma, DVT and sickle cell pages
+  (need Dr. Ehsan's review).
