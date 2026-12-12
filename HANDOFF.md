@@ -155,3 +155,14 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
 - Phone-width check (375 px) of all 69 pages: no sideways scroll, no script errors, no missing local files.
 - Still open: Spanish aml-guide/genetics/health-guides/books; original scan-report, lymphoma, DVT and sickle cell pages
   (need Dr. Ehsan's review).
+
+## Nightly update — December 12, 2026
+- Social library: 4 public posts from Dec 11–12 (Instagram, TikTok, Facebook) added with tools/import_social.py (now 1,614).
+  YouTube had none in that window.
+- Start Here "1. Understand my diagnosis" (EN/ES) now opens blood-disorders(-es).html, his own 22 plain-language cancer and
+  blood pages, instead of the A–Z patient-guides search (mostly MedlinePlus links). tools/build_home.py.
+- Topic hubs' "More blood and cancer topics" now end with "Another diagnosis? Search all guides, A to Z" /
+  "¿Otro diagnóstico? …" → patient-guides.html?lang=en|es (tools/build_blood_topics.py), so the A–Z library stays one tap away.
+- Note: home-search.js still has a "latest social posts" loader for an #posts box that no homepage has any more (harmless dead code).
+- Still open: Spanish aml-guide/genetics/health-guides/books; original scan-report, lymphoma, DVT and sickle cell pages
+  (need Dr. Ehsan's review).
