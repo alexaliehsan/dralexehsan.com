@@ -166,3 +166,14 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
 - Note: home-search.js still has a "latest social posts" loader for an #posts box that no homepage has any more (harmless dead code).
 - Still open: Spanish aml-guide/genetics/health-guides/books; original scan-report, lymphoma, DVT and sickle cell pages
   (need Dr. Ehsan's review).
+
+## Nightly update — December 13, 2026
+- Social library: 6 public posts from Dec 12–13 (Instagram reels, TikTok, Facebook) added with tools/import_social.py (now 1,620).
+  Instagram feed posts and YouTube had none in that window.
+- Search Console alert of Dec 7 ("Page with redirect", "Not found (404)") checked: every URL from the October 31 sitemaps returns
+  200 or 301. The October athlete poster images (/posters/*) and sport QR codes (/qr/*) still answered 404; dist/_redirects now
+  301s both to the homepage. Logged in data/search-console-alerts.md.
+- home-search.js: removed the unused "latest social posts" loader (homepages have no #posts box).
+- External link check of all 69 pages (436 URLs): no broken links; only bot-blocked 403s (CDC, NIH ODS, BenefitsCal, PAF).
+- Still open: Spanish aml-guide/genetics/health-guides/books; original scan-report, lymphoma, DVT and sickle cell pages
+  (need Dr. Ehsan's review).
