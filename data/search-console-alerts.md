@@ -32,3 +32,13 @@ The nightly website task works OPEN items first and marks each FIXED or EXPECTED
     and the sitemap index still dated that sitemap 2026-10-31, so Google had no signal to re-read the trimmed version.
     Fixed: sitemap.xml now dates it 2026-11-29; tools/sitemap_lastmod.py keeps child sitemap dates current.
     The old /guides/N.html addresses now 301 to MedlinePlus, so the count should fall as Google recrawls.
+
+## 2026-12-07 — New reasons: Page with redirect; Not found (404)
+- Google's reason: some pages not indexed because they redirect, or because they answer "Not found (404)".
+- Example URLs: not listed in the email.
+- Status: FIXED / EXPECTED (checked 2026-12-13).
+  - Page with redirect: expected. The retired MedlinePlus copies (/guides/N.html), athlete pages, all-resources.html,
+    /illustrations/* and /videos/* now 301 on purpose; the count rises, then falls as Google drops the old addresses.
+  - Not found (404): every URL in the October 31 sitemaps now returns 200 or a 301. The only removed paths that still
+    answered 404 were the October athlete poster images (/posters/*, 1,332 files) and sport QR codes (/qr/*, 20 files);
+    dist/_redirects now 301s both to the homepage.

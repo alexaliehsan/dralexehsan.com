@@ -17,6 +17,10 @@
 /illustrations/*  /  301
 # Three unlinked video files (dist/videos/*.mp4, 2 MB) were removed December 11, 2026; old links open the social library.
 /videos/*  /social-updates.html  301
+# Retired athlete poster images (1,332 files) and sport QR codes (20 files) from the October 2026 site. Old links
+# (and Google's index, which reported "Not found (404)" on Dec 7, 2026) now open the homepage instead of a 404.
+/posters/*  /  301
+/qr/*  /  301
 
 # Retired MedlinePlus copies (December 2026): old addresses go to the live MedlinePlus page.
 /guides/1.html  https://medlineplus.gov/hiv.html  301
