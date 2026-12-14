@@ -49,7 +49,7 @@ T = {
  'es': dict(
   file='medicines-es.html', other='medicines.html', other_label='English', home='es.html',
   title='Medicamentos contra el cáncer de la A a la Z | Dr. Alex Ehsan, MD, PhD',
-  desc='Guía en lenguaje sencillo de medicamentos contra el cáncer y enfermedades de la sangre por nombre comercial y genérico: Rituxan (rituximab), Keytruda, Revlimid y más, en español e inglés.',
+  desc='Guía sencilla de medicamentos para el cáncer y la sangre por nombre comercial y genérico: Rituxan (rituximab), Keytruda, Revlimid y más.',
   h1='Medicamentos contra el cáncer, de la A a la Z',
   lead='Busque un medicamento que le mencionó su equipo médico, por su nombre comercial o genérico. Cada ficha explica qué tipo de medicamento es, para qué se usa a menudo y cómo se suele administrar.',
   filter_label='Buscar un medicamento', filter_ph='p. ej. Rituxan, Keytruda, quimioterapia',
