@@ -329,7 +329,7 @@ def shell(L, file, other_file, title, desc, h1, lead, body, page_type='MedicalWe
 <title>{H.escape(title)}</title><meta name="description" content="{H.escape(desc)}"><link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="{L}" href="{url}"><link rel="alternate" hreflang="{'es' if L == 'en' else 'en'}" href="{SITE}/{other_file}">
 <meta name="theme-color" content="#9b1c31"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta property="og:title" content="{H.escape(title)}"><meta property="og:description" content="{H.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/share-card.png">
+<meta property="og:title" content="{H.escape(title)}"><meta property="og:description" content="{H.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/share-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="article"><meta property="og:site_name" content="Dr. Alex Ehsan, MD, PhD"><meta property="og:locale" content="{'es_US' if L == 'es' else 'en_US'}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@DrAlexEhsan">
 <script type="application/ld+json">{ld}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap">
