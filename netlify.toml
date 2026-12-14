@@ -1,0 +1,3 @@
+# Only the ignore check lives here; publish directory and other settings stay in the Netlify dashboard.
+[build]
+  ignore = "bash ./tools/netlify-ignore.sh"

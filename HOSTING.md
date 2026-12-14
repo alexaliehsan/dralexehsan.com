@@ -3,6 +3,13 @@
 **Current host: Netlify** (publishes `dist/` from `main`; responses show `server: Netlify`). The GitHub Pages
 notes below are historical. DNS stays at Porkbun; do not change DNS or hosting settings from the nightly task.
 
+## Netlify credit saver (added December 13, 2026, approved by Dr. Ehsan)
+Free plan = 300 credits/month; each production deploy costs 15. `netlify.toml` runs `tools/netlify-ignore.sh`:
+- Weekdays: pushes are saved but the live site does not update (deploy skipped, 0 credits).
+- Sundays: the site updates once, but only if something in `dist/` other than `dist/social/` changed.
+- Urgent fix: put `[deploy now]` in the commit message to publish immediately.
+- To undo: delete `netlify.toml`.
+
 dralexehsan.com is now hosted on **GitHub Pages** from this repository (alexaliehsan/dralexehsan.com).
 Every push to `main` publishes `dist/` automatically (.github/workflows/deploy.yml). No ChatGPT/OpenAI Sites dependency.
 
