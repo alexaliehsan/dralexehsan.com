@@ -177,3 +177,13 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
 - External link check of all 69 pages (436 URLs): no broken links; only bot-blocked 403s (CDC, NIH ODS, BenefitsCal, PAF).
 - Still open: Spanish aml-guide/genetics/health-guides/books; original scan-report, lymphoma, DVT and sickle cell pages
   (need Dr. Ehsan's review).
+
+## Nightly update — December 14, 2026 (Monday; commits carry [skip netlify], goes live Sunday Dec 20)
+- Spanish homepage (es.html) sharing tags checked: already correct (og:locale es_US, canonical, Twitter card).
+- Sharing tags on the other 53 topic/medicine/patient pages: added twitter:card/site, og:type, og:site_name, og:image size and
+  og:locale (es_US on Spanish pages). Done in the generators too (build_blood_topics, build_medicines, build_patient_pages,
+  build_books); re-running them reproduces dist exactly (build_patient_pages needs `pip install qrcode`).
+- Social library: Dec 13 YouTube video added (now 1,648). Metricool showed no Dec 14 posts at run time.
+- medicines-es.html description shortened to 136 characters (was 187).
+- Still open: Spanish aml-guide/genetics/health-guides/books; original scan-report, lymphoma, DVT and sickle cell pages
+  (need Dr. Ehsan's review).
