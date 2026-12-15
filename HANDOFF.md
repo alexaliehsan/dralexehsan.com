@@ -187,3 +187,14 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
 - medicines-es.html description shortened to 136 characters (was 187).
 - Still open: Spanish aml-guide/genetics/health-guides/books; original scan-report, lymphoma, DVT and sickle cell pages
   (need Dr. Ehsan's review).
+
+## Nightly update — December 15, 2026 (Tuesday; commits carry [skip netlify], goes live Sunday Dec 20)
+- Search gap fixed: the homepage search and guide library did not list his own AML, cancer-visit, second-opinion, help-with-costs,
+  CDH1 and genetics pages ("transporte", "segunda opinión", "CDH1" found nothing; "AML" only found MedlinePlus). 11 entries added
+  through OTHER_PAGES in tools/build_blood_topics.py (now 57 original entries). Add future hand-made pages there.
+- New aml-guide-es.html: Spanish translation of the existing aml-guide.html (no content added; same "individual clinician review not
+  yet documented" note; Spanish NCI sources where they exist). hreflang and EN/ES links on both. It is hand-edited, like the
+  English page: change both together. Spanish hub and cancer-visit-guide-es now link to it.
+- Social library: 9 public posts from Dec 13–15 (Instagram, TikTok, Facebook) added (now 1,657).
+- Still open: Spanish genetics/health-guides/books; original scan-report, lymphoma, DVT and sickle cell pages
+  (need Dr. Ehsan's review).
