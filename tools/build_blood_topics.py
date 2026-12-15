@@ -370,7 +370,7 @@ for L in ('en', 'es'):
     extra = ('<h2>' + s['more'] + '</h2><ul class="tgrid">' +
              ''.join(f'<li><a href="{u}"><strong>{n}</strong></a></li>' for u, n in (
                  [('aml-guide.html', 'Acute myeloid leukemia (AML)'), ('https://medlineplus.gov/leukemia.html', 'Leukemia (MedlinePlus)'), ('https://medlineplus.gov/lymphoma.html', 'Lymphoma (MedlinePlus)'), ('patient-guides.html?lang=en', 'Another diagnosis? Search all guides, A to Z')] if L == 'en' else
-                 [('aml-guide.html', 'Leucemia mieloide aguda (en inglés)'), ('https://medlineplus.gov/spanish/leukemia.html', 'Leucemia (MedlinePlus en español)'), ('https://medlineplus.gov/spanish/lymphoma.html', 'Linfoma (MedlinePlus en español)'), ('patient-guides.html?lang=es', '¿Otro diagnóstico? Buscar todas las guías, de la A a la Z')])) + '</ul>')
+                 [('aml-guide-es.html', 'Leucemia mieloide aguda (LMA)'), ('https://medlineplus.gov/spanish/leukemia.html', 'Leucemia (MedlinePlus en español)'), ('https://medlineplus.gov/spanish/lymphoma.html', 'Linfoma (MedlinePlus en español)'), ('patient-guides.html?lang=es', '¿Otro diagnóstico? Buscar todas las guías, de la A a la Z')])) + '</ul>')
     cd = dict(cards)
     body = ''.join(f'<h2 id="{gid}">{names[0 if L == "en" else 1]}</h2><ul class="tgrid">' + ''.join(cd[x] for x in g) + '</ul>' for gid, (names, g) in zip(GROUP_IDS, GROUPS)) + extra + f'<p class="note">{s["review"]}</p>'
     (D / hub).write_text(shell(L, hub, ohub, s['hub_title'], s['hub_lead'], s['hub_h1'], s['hub_lead'], body, 'CollectionPage'), encoding='utf-8')
