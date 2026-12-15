@@ -376,6 +376,19 @@ for L in ('en', 'es'):
     (D / hub).write_text(shell(L, hub, ohub, s['hub_title'], s['hub_lead'], s['hub_h1'], s['hub_lead'], body, 'CollectionPage'), encoding='utf-8')
     index_entries.append({'title': s['hub_h1'], 'url': hub, 'language': 'English' if L == 'en' else 'Spanish', 'terms': 'blood disorders hematology anemia platelets clotting bleeding sangre hematologia', 'kind': 'original'})
 
+# His other original pages, so the search box finds them too (Dec 15, 2026). Keywords only name what each page covers.
+OTHER_PAGES = [
+    ('aml-guide', 'AML (acute myeloid leukemia)', 'LMA (leucemia mieloide aguda)', 'AML acute myeloid leukemia myelogenous blasts APL promyelocytic MRD bone marrow LMA leucemia mieloide aguda mielogena LPA promielocitica'),
+    ('cancer-visit-guide', 'Prepare for your cancer visit', 'Prepare su consulta de cáncer', 'cancer visit appointment questions to ask checklist oncologist new diagnosis cita consulta preguntas lista oncologo diagnostico nuevo'),
+    ('second-opinion', 'Getting a second opinion', 'Cómo pedir una segunda opinión', 'second opinion segunda opinion another doctor otro medico otro doctor'),
+    ('help-with-costs', 'Help with costs, rides and medicines', 'Ayuda con costos, transporte y medicamentos', 'help cost costs money bills copay co-pay insurance Medi-Cal Covered California BenefitsCal ride rides transportation food housing 211 support ayuda costo costos dinero cuentas copago seguro transporte comida vivienda apoyo'),
+    ('cdh1-guide', 'CDH1 and your next conversation', 'CDH1 y su próxima conversación', 'CDH1 genetic genetics gene result inherited hereditary genetica genetico gen resultado hereditario'),
+]
+for base, en_t, es_t, terms in OTHER_PAGES:
+    for f, title, lang in ((base + '.html', en_t, 'English'), (base + '-es.html', es_t, 'Spanish')):
+        index_entries.append({'title': title, 'url': f, 'language': lang, 'terms': title + ' ' + terms, 'kind': 'original'})
+index_entries.append({'title': 'Genes and genetic variants', 'url': 'genetics.html', 'language': 'English', 'terms': 'genes genetics genetic variants VUS BRCA1 BRCA2 Lynch hereditary cancer gene directory genetica', 'kind': 'original'})
+
 # 'More' list: myeloma and general anemia were dropped (Dec 6, 2026); his own multiple-myeloma and anemia pages are listed above.
 # Search: put original pages first; replace any earlier copies of these entries.
 ip = D / 'patient-guide-index.json'
