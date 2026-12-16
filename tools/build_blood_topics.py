@@ -27,14 +27,14 @@ L10N = {
    hub_title='Cancer and Blood Disorders Explained | Dr. Alex Ehsan, MD, PhD', hub_h1='Cancer and blood disorders, explained simply',
    hub_lead='The conditions Dr. Ehsan sees every day in clinic, in plain words. One page each, to read before or after your visit.',
    more='More blood and cancer topics', lib='Search all health topics', lib_url='index.html#find',
-   review='Written for Dr. Ehsan’s website in plain language from the sources below. Educational only; it is not medical advice for you and does not create a doctor–patient relationship. Your own care team knows your situation best.',
+   review='Written for Dr. Ehsan’s website in plain language from the sources listed on this page. Educational only; it is not medical advice for you and does not create a doctor–patient relationship. Your own care team knows your situation best.',
    legal='General education only. This is Dr. Ehsan’s personal, independent website and has no connection to any of his current or former employers.'),
  'es': dict(back='Volver al inicio', home='es.html', other='English', what='Qué es', signs='Señales y síntomas', tests='Cómo se detecta', treat='Cómo se trata',
    urgent='Busque atención de inmediato si', ask='Preguntas para su médico', src='Fuentes (en inglés)', hub='blood-disorders-es.html', hub_label='Todos los temas de la sangre',
    hub_title='Cáncer y enfermedades de la sangre explicados | Dr. Alex Ehsan, MD, PhD', hub_h1='Cáncer y enfermedades de la sangre, explicados de forma sencilla',
    hub_lead='Las condiciones que el Dr. Ehsan ve todos los días en la clínica, en palabras sencillas. Una página para cada una, para leer antes o después de su cita.',
    more='Más temas de sangre y cáncer', lib='Buscar todos los temas de salud', lib_url='es.html#find',
-   review='Escrito para el sitio del Dr. Ehsan en lenguaje sencillo a partir de las fuentes de abajo. Solo educativo; no es un consejo médico para usted y no crea una relación médico–paciente. Su propio equipo médico conoce mejor su situación.',
+   review='Escrito para el sitio del Dr. Ehsan en lenguaje sencillo a partir de las fuentes que aparecen en esta página. Solo educativo; no es un consejo médico para usted y no crea una relación médico–paciente. Su propio equipo médico conoce mejor su situación.',
    legal='Solo educación general. Este es el sitio personal e independiente del Dr. Ehsan y no tiene relación con sus empleadores actuales o anteriores.'),
 }
 
@@ -372,7 +372,7 @@ for L in ('en', 'es'):
                  [('aml-guide.html', 'Acute myeloid leukemia (AML)'), ('https://medlineplus.gov/leukemia.html', 'Leukemia (MedlinePlus)'), ('https://medlineplus.gov/lymphoma.html', 'Lymphoma (MedlinePlus)'), ('patient-guides.html?lang=en', 'Another diagnosis? Search all guides, A to Z')] if L == 'en' else
                  [('aml-guide-es.html', 'Leucemia mieloide aguda (LMA)'), ('https://medlineplus.gov/spanish/leukemia.html', 'Leucemia (MedlinePlus en español)'), ('https://medlineplus.gov/spanish/lymphoma.html', 'Linfoma (MedlinePlus en español)'), ('patient-guides.html?lang=es', '¿Otro diagnóstico? Buscar todas las guías, de la A a la Z')])) + '</ul>')
     cd = dict(cards)
-    body = ''.join(f'<h2 id="{gid}">{names[0 if L == "en" else 1]}</h2><ul class="tgrid">' + ''.join(cd[x] for x in g) + '</ul>' for gid, (names, g) in zip(GROUP_IDS, GROUPS)) + extra + f'<p class="note">{s["review"]}</p>'
+    body = ''.join(f'<h2 id="{gid}">{names[0 if L == "en" else 1]}</h2><ul class="tgrid">' + ''.join(cd[x] for x in g) + '</ul>' for gid, (names, g) in zip(GROUP_IDS, GROUPS)) + extra + f'<p class="note">{s["review"].replace("listed on this page", "listed on each topic page").replace("que aparecen en esta página", "que aparecen en la página de cada tema")}</p>'
     (D / hub).write_text(shell(L, hub, ohub, s['hub_title'], s['hub_lead'], s['hub_h1'], s['hub_lead'], body, 'CollectionPage'), encoding='utf-8')
     index_entries.append({'title': s['hub_h1'], 'url': hub, 'language': 'English' if L == 'en' else 'Spanish', 'terms': 'blood disorders hematology anemia platelets clotting bleeding sangre hematologia', 'kind': 'original'})
 
