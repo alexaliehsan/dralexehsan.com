@@ -383,6 +383,7 @@ OTHER_PAGES = [
     ('second-opinion', 'Getting a second opinion', 'Cómo pedir una segunda opinión', 'second opinion segunda opinion another doctor otro medico otro doctor'),
     ('help-with-costs', 'Help with costs, rides and medicines', 'Ayuda con costos, transporte y medicamentos', 'help cost costs money bills copay co-pay insurance Medi-Cal Covered California BenefitsCal ride rides transportation food housing 211 support ayuda costo costos dinero cuentas copago seguro transporte comida vivienda apoyo'),
     ('cdh1-guide', 'CDH1 and your next conversation', 'CDH1 y su próxima conversación', 'CDH1 genetic genetics gene result inherited hereditary genetica genetico gen resultado hereditario'),
+    ('health-guides', 'Health explainers: diabetes, blood pressure, concussion, depression', 'Temas de salud: diabetes, presión alta, conmoción, depresión', 'health explainers type 2 diabetes sugar high blood pressure hypertension concussion depression biomarkers ER PR HER2 salud azucar presion arterial alta hipertension conmocion cerebral golpe en la cabeza depresion biomarcadores'),
 ]
 for base, en_t, es_t, terms in OTHER_PAGES:
     for f, title, lang in ((base + '.html', en_t, 'English'), (base + '-es.html', es_t, 'Spanish')):
