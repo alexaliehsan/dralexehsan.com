@@ -198,3 +198,15 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
 - Social library: 9 public posts from Dec 13–15 (Instagram, TikTok, Facebook) added (now 1,657).
 - Still open: Spanish genetics/health-guides/books; original scan-report, lymphoma, DVT and sickle cell pages
   (need Dr. Ehsan's review).
+
+## Nightly update — December 16, 2026 (Wednesday; commits carry [skip netlify], goes live Sunday Dec 20)
+- New health-guides-es.html: Spanish translation of the existing health-guides.html (no content added; same "individual clinician
+  review not yet documented" note; MedlinePlus Spanish links added). Hand-edited like the English page: change both together.
+  Linked from the Spanish homepage footer; both languages are in the search box (OTHER_PAGES). hreflang and EN/ES links on both;
+  the breast and iron sections now link to his fuller topic pages.
+- Spanish homepage menu "Guías" (two visit guides only) is now "Temas de salud" → blood-disorders-es.html, like the English menu.
+  The visit guides are still in the footer and in Start Here.
+- Topic pages' review note said "sources below" although the sources are above it; now "sources listed on this page" (EN/ES).
+- Social library: 7 public posts from Dec 14–16 added (now 1,664). Metricool note: ask for Instagram feed, TikTok and Facebook
+  post fields in separate calls; asked for together they come back empty.
+- Still open: Spanish genetics/books; original scan-report, lymphoma, DVT and sickle cell pages (need Dr. Ehsan's review).
