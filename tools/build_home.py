@@ -169,7 +169,7 @@ S = {
     title='Dr. Alex Ehsan, MD, PhD | Médico de cáncer y de la sangre en Los Ángeles',
     desc='Dr. Alex Ehsan, MD, PhD — oncólogo, hematólogo e internista certificado. Educación gratuita sobre cáncer y enfermedades de la sangre en español e inglés.',
     skip='Ir al contenido', menu='Menú', tagline='Respuestas sobre cáncer y sangre',
-    nav=[('#faq', 'Preguntas'), ('medicines-es.html', 'Medicamentos'), ('visit-guides-es.html', 'Guías'), ('#latest', 'Videos'), ('#about', 'Sobre el doctor')],
+    nav=[('#faq', 'Preguntas'), ('medicines-es.html', 'Medicamentos'), ('blood-disorders-es.html', 'Temas de salud'), ('#latest', 'Videos'), ('#about', 'Sobre el doctor')],
     call='Llamar',
     where='Educación gratuita / Español e inglés',
     h1='Respuestas claras sobre el cáncer y la sangre.',
