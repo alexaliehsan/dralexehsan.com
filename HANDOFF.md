@@ -210,3 +210,12 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
 - Social library: 7 public posts from Dec 14–16 added (now 1,664). Metricool note: ask for Instagram feed, TikTok and Facebook
   post fields in separate calls; asked for together they come back empty.
 - Still open: Spanish genetics/books; original scan-report, lymphoma, DVT and sickle cell pages (need Dr. Ehsan's review).
+
+## Nightly update — December 17, 2026 (Thursday; commits carry [skip netlify], goes live Sunday Dec 20)
+- New genetics-es.html: Spanish translation of genetics.html's explanations, the 40-gene reading list and the ClinVar lookup (no
+  clinical content added; says its individual clinical review is not yet documented). Gene entries still open the English directory,
+  labelled "en inglés", except CDH1, which opens cdh1-guide-es.html. Hand-edited: change both languages together.
+  Spanish homepage (Start Here "Resultados genéticos", FAQ, footer) now opens it instead of the CDH1 guide; in OTHER_PAGES (search).
+- Social library: 8 public posts from Dec 16–17 added (now 1,672).
+- Not done: NCI's Spanish versions of the two genetics fact sheets could not be confirmed, so the page links the English ones.
+- Still open: Spanish books page; original scan-report, lymphoma, DVT and sickle cell pages (need Dr. Ehsan's review).
