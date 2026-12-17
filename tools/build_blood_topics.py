@@ -384,11 +384,11 @@ OTHER_PAGES = [
     ('help-with-costs', 'Help with costs, rides and medicines', 'Ayuda con costos, transporte y medicamentos', 'help cost costs money bills copay co-pay insurance Medi-Cal Covered California BenefitsCal ride rides transportation food housing 211 support ayuda costo costos dinero cuentas copago seguro transporte comida vivienda apoyo'),
     ('cdh1-guide', 'CDH1 and your next conversation', 'CDH1 y su próxima conversación', 'CDH1 genetic genetics gene result inherited hereditary genetica genetico gen resultado hereditario'),
     ('health-guides', 'Health explainers: diabetes, blood pressure, concussion, depression', 'Temas de salud: diabetes, presión alta, conmoción, depresión', 'health explainers type 2 diabetes sugar high blood pressure hypertension concussion depression biomarkers ER PR HER2 salud azucar presion arterial alta hipertension conmocion cerebral golpe en la cabeza depresion biomarcadores'),
+    ('genetics', 'Genes and genetic variants', 'Genes y pruebas genéticas', 'genes genetics genetic testing variants VUS BRCA BRCA1 BRCA2 Lynch hereditary inherited cancer gene directory genetica geneticas prueba pruebas resultado variante mutacion significado incierto hereditario heredado cancer gen'),
 ]
 for base, en_t, es_t, terms in OTHER_PAGES:
     for f, title, lang in ((base + '.html', en_t, 'English'), (base + '-es.html', es_t, 'Spanish')):
         index_entries.append({'title': title, 'url': f, 'language': lang, 'terms': title + ' ' + terms, 'kind': 'original'})
-index_entries.append({'title': 'Genes and genetic variants', 'url': 'genetics.html', 'language': 'English', 'terms': 'genes genetics genetic variants VUS BRCA1 BRCA2 Lynch hereditary cancer gene directory genetica', 'kind': 'original'})
 
 # 'More' list: myeloma and general anemia were dropped (Dec 6, 2026); his own multiple-myeloma and anemia pages are listed above.
 # Search: put original pages first; replace any earlier copies of these entries.
