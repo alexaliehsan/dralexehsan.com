@@ -75,6 +75,7 @@ out = f'''<!doctype html>
 <link rel="stylesheet" href="home.css">{CSS}
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><span class="mark" aria-hidden="true">AE</span><span><b>Dr. Alex Ehsan</b><small>Back to home</small></span></a>
 </div></header>

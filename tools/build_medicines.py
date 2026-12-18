@@ -45,7 +45,7 @@ T = {
   ask=['What is this medicine for, and what is the goal — cure, control or comfort?', 'How and how often will I get it, and for how long?', 'Which side effects are common, and which ones mean I should call right away?',
        'Can I take my other medicines, vitamins, herbs or supplements with it?', 'Will it affect my work, driving, fertility, pregnancy or vaccines?', 'Who do I call after hours, and what number should I use?'],
   legal='General education only. This list is not complete, does not cover every use, dose or side effect, and does not replace advice from your own care team or pharmacist. Brand names belong to their owners. This is Dr. Ehsan’s personal, independent website and has no connection to any of his current or former employers.',
-  back='Back to home', updated='Reviewed November 2026.'),
+  back='Back to home', skip='Skip to main content', updated='Reviewed November 2026.'),
  'es': dict(
   file='medicines-es.html', other='medicines.html', other_label='English', home='es.html',
   title='Medicamentos contra el cáncer de la A a la Z | Dr. Alex Ehsan, MD, PhD',
@@ -72,7 +72,7 @@ T = {
   ask=['¿Para qué es este medicamento y cuál es la meta: curar, controlar o dar alivio?', '¿Cómo y cada cuánto lo recibiré, y por cuánto tiempo?', '¿Qué efectos secundarios son comunes y cuáles significan que debo llamar de inmediato?',
        '¿Puedo tomar mis otros medicamentos, vitaminas, hierbas o suplementos con él?', '¿Afectará mi trabajo, manejar, la fertilidad, un embarazo o las vacunas?', '¿A quién llamo fuera del horario de oficina y a qué número?'],
   legal='Solo para educación general. Esta lista no está completa, no cubre todos los usos, dosis ni efectos secundarios y no reemplaza el consejo de su propio equipo médico o farmacéutico. Los nombres comerciales pertenecen a sus dueños. Este es el sitio personal e independiente del Dr. Ehsan y no tiene ninguna relación con sus empleadores actuales o anteriores.',
-  back='Volver al inicio', updated='Revisado en noviembre de 2026.'),
+  back='Volver al inicio', skip='Ir al contenido', updated='Revisado en noviembre de 2026.'),
 }
 
 CSS = """<style>
@@ -132,6 +132,7 @@ def build(L):
 {CSS}
 </head>
 <body>
+<a class="skip" href="#main">{s['skip']}</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="{s['home']}"><span class="mark" aria-hidden="true">AE</span><span><b>Dr. Alex Ehsan</b><small>{s['back']}</small></span></a>
 <a class="lang-m" style="display:inline-flex" href="{s['other']}">{s['other_label']}</a>

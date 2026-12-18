@@ -39,6 +39,7 @@ def page(L, file, other, title, desc, h1, lead, body, home, back, legal):
 <link rel="stylesheet" href="home.css">{CSS}
 </head>
 <body>
+<a class="skip" href="#main">{'Skip to main content' if L == 'en' else 'Ir al contenido'}</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="{home}"><span class="mark" aria-hidden="true">AE</span><span><b>Dr. Alex Ehsan</b><small>{back}</small></span></a>
 <a class="lang-m" style="display:inline-flex" href="{other[0]}">{other[1]}</a>
