@@ -386,6 +386,7 @@ OTHER_PAGES = [
     ('cdh1-guide', 'CDH1 and your next conversation', 'CDH1 y su próxima conversación', 'CDH1 genetic genetics gene result inherited hereditary genetica genetico gen resultado hereditario'),
     ('health-guides', 'Health explainers: diabetes, blood pressure, concussion, depression', 'Temas de salud: diabetes, presión alta, conmoción, depresión', 'health explainers type 2 diabetes sugar high blood pressure hypertension concussion depression biomarkers ER PR HER2 salud azucar presion arterial alta hipertension conmocion cerebral golpe en la cabeza depresion biomarcadores'),
     ('genetics', 'Genes and genetic variants', 'Genes y pruebas genéticas', 'genes genetics genetic testing variants VUS BRCA BRCA1 BRCA2 Lynch hereditary inherited cancer gene directory genetica geneticas prueba pruebas resultado variante mutacion significado incierto hereditario heredado cancer gen'),
+    ('books', 'Books by Dr. Ehsan', 'Libros del Dr. Ehsan', 'book books libro libros kids children ninos infantil cookbook recipes recetas fatty liver higado graso kitchen cocina Amazon Kindle'),
 ]
 for base, en_t, es_t, terms in OTHER_PAGES:
     for f, title, lang in ((base + '.html', en_t, 'English'), (base + '-es.html', es_t, 'Spanish')):
