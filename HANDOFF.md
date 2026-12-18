@@ -219,3 +219,13 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
 - Social library: 8 public posts from Dec 16–17 added (now 1,672).
 - Not done: NCI's Spanish versions of the two genetics fact sheets could not be confirmed, so the page links the English ones.
 - Still open: Spanish books page; original scan-report, lymphoma, DVT and sickle cell pages (need Dr. Ehsan's review).
+
+## Nightly update — December 18, 2026 (Friday; commits carry [skip netlify], goes live Sunday Dec 20)
+- Skip link ("Skip to main content" / "Ir al contenido") on every page except 404 and the flyers; before, only the two homepages had
+  one. In the generators and in the hand-made pages (.skip rule in visit-guides.css, genetics.css, guides/guide.css or the page's style).
+- New books-es.html: tools/build_books.py now builds both languages (add a new book to BOOKS and to ES). "Libros" in the Spanish
+  homepage menu, both languages in the search box (OTHER_PAGES), sitemap, hreflang and EN/ES links.
+- Social library: 7 public posts from Dec 15–18 added (now 1,679).
+- Checked all pages at 375 and 1280 px: no sideways scroll, script errors or missing local files.
+- Running tools/build_patient_pages.py with a newer `qrcode` only reformats the flyers/QR files: restore those with git checkout.
+- Still open: original scan-report, lymphoma, DVT and sickle cell pages (need Dr. Ehsan's review).
