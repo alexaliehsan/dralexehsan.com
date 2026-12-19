@@ -229,3 +229,14 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
 - Checked all pages at 375 and 1280 px: no sideways scroll, script errors or missing local files.
 - Running tools/build_patient_pages.py with a newer `qrcode` only reformats the flyers/QR files: restore those with git checkout.
 - Still open: original scan-report, lymphoma, DVT and sickle cell pages (need Dr. Ehsan's review).
+
+## Nightly update — December 19, 2026 (Saturday; commits carry [skip netlify], goes live Sunday Dec 20)
+- New side-effects.html / side-effects-es.html (tools/build_patient_pages.py, SIDE_GROUPS): 25 side effects, each linking to the National
+  Cancer Institute's page in that language (all 50 returned 200 on Dec 19). No advice of our own; the "call right away" list is copied
+  from the medicines pages: change both together. Linked from the homepage search chips (replaces "Cancer and blood topics", still in
+  the menu and Start Here), the "When should I call" answer, the footer, and the medicines pages. In OTHER_PAGES, so "llagas",
+  "caída del cabello" and "efectos secundarios" now find it.
+- Social page: the same post shared on several networks within 14 days is one card with a link to each; 238 posts saved without a
+  caption (mostly September TikToks) and link-only posts are hidden on the page but stay in social-posts.json. 1,310 cards shown.
+- Social library: 10 public posts from Dec 16–19 added (now 1,689).
+- Still open: original scan-report, lymphoma, DVT and sickle cell pages (need Dr. Ehsan's review).
