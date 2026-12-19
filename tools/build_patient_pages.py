@@ -144,9 +144,82 @@ HC = {
 <p class="note">Consejo: avise pronto a su equipo médico si el dinero, el trabajo, el transporte o preocupaciones de inmigración le dificultan el tratamiento. Con frecuencia hay ayuda.</p>'''),
 }
 
-for spec in (SO, HC):
+# ---------------- side effects of treatment (links to the National Cancer Institute's page on each one) ----------------
+# No advice of our own here: one plain-language name per side effect, linked to NCI's English or Spanish page.
+# The "call right away" list is the same one as on the medicines pages (tools/build_medicines.py): change both together.
+NCI = {'en': 'https://www.cancer.gov/about-cancer/treatment/side-effects', 'es': 'https://www.cancer.gov/espanol/cancer/tratamiento/efectos-secundarios'}
+SIDE_GROUPS = [
+ ('common', 'Eating, stomach and bowels', 'Comida, estómago e intestinos', [
+  ('nausea-vomiting', 'nauseas-vomitos', 'Nausea and vomiting', 'Náuseas y vómitos'),
+  ('diarrhea', 'diarrea', 'Diarrhea', 'Diarrea'),
+  ('constipation', 'estrenimiento', 'Constipation', 'Estreñimiento'),
+  ('mouth-throat', 'boca-garganta', 'Mouth sores, dry mouth and throat problems', 'Llagas en la boca, boca seca y problemas de garganta'),
+  ('appetite-loss', 'perdida-apetito', 'Loss of appetite and weight changes', 'Falta de apetito y cambios de peso'),
+  ('nutrition', 'nutricion', 'Eating well during treatment', 'Comer bien durante el tratamiento')]),
+ ('energy', 'Tiredness, sleep, pain and memory', 'Cansancio, sueño, dolor y memoria', [
+  ('fatigue', 'fatiga', 'Tiredness (fatigue)', 'Cansancio (fatiga)'),
+  ('sleep-problems', 'insomnio', 'Trouble sleeping', 'Problemas para dormir'),
+  ('pain', 'dolor', 'Pain', 'Dolor'),
+  ('memory', 'memoria', 'Memory or concentration problems (“chemo brain”)', 'Problemas de memoria o concentración'),
+  ('nerve-problems', 'problemas-nervios', 'Numbness or tingling in hands and feet (neuropathy)', 'Adormecimiento u hormigueo en manos y pies (neuropatía)')]),
+ ('hair-skin', 'Hair, skin and swelling', 'Cabello, piel e hinchazón', [
+  ('hair-loss', 'caida-pelo', 'Hair loss', 'Caída del cabello'),
+  ('skin-nail-changes', 'cambios-piel-unas', 'Skin and nail changes', 'Cambios en la piel y las uñas'),
+  ('edema', 'edema', 'Swelling (edema)', 'Hinchazón (edema)'),
+  ('lymphedema', 'linfedema', 'Lymphedema', 'Linfedema')]),
+ ('blood-counts', 'Low blood counts and infection', 'Conteos bajos de la sangre e infección', [
+  ('infection', 'infecciones', 'Infection and low white cells (neutropenia)', 'Infección y glóbulos blancos bajos (neutropenia)'),
+  ('anemia', 'anemia', 'Low red cells (anemia)', 'Glóbulos rojos bajos (anemia)'),
+  ('bleeding-bruising', 'sangrado-moretones', 'Bleeding, bruising and low platelets', 'Sangrado, moretones y plaquetas bajas')]),
+ ('immunotherapy', 'Immunotherapy', 'Inmunoterapia', [
+  ('organ-inflammation', 'inflamacion-de-organos', 'Inflammation in the organs from immunotherapy', 'Inflamación de los órganos por la inmunoterapia'),
+  ('flu-symptoms', 'sintomas-pseudogripales', 'Flu-like symptoms', 'Síntomas parecidos a la gripe')]),
+ ('private', 'Bladder, fertility and sexual health', 'Vejiga, fertilidad y salud sexual', [
+  ('urination-changes', 'problemas-urinarios', 'Urinary and bladder problems', 'Problemas urinarios y de la vejiga'),
+  ('fertility-women', 'fecundidad-mujeres', 'Fertility: women', 'Fertilidad: mujeres'),
+  ('fertility-men', 'fecundidad-hombres', 'Fertility: men', 'Fertilidad: hombres'),
+  ('sexuality-women', 'sexualidad-mujeres', 'Sexual health: women', 'Salud sexual: mujeres'),
+  ('sexuality-men', 'sexualidad-hombres', 'Sexual health: men', 'Salud sexual: hombres')]),
+]
+SIDE_CSS = """<style>.se{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;padding:0;list-style:none}.p-body .se li{margin:0}
+.se a{display:flex;align-items:center;min-height:52px;height:100%;padding:12px 16px;background:#fff;border:1px solid var(--line);border-radius:14px;font-weight:700;text-decoration:none;color:var(--ink)}
+.se a:hover,.se a:focus-visible{border-color:#5b3fa0;text-decoration:underline}.call{background:#fdecec;border:1px solid #efb4b4;border-radius:16px;padding:4px 20px 10px}.p-body .call h2{margin:14px 0 6px;font-size:1.25rem}</style>"""
+
+def side_links(L):
+    out = []
+    for gid, en, es, rows in SIDE_GROUPS:
+        items = ''.join(f'<li><a href="{NCI[L]}/{r[0] if L == "en" else r[1]}" target="_blank" rel="noopener">{r[2] if L == "en" else r[3]}</a></li>' for r in rows)
+        out.append(f'<h2 id="{gid}">{en if L == "en" else es}</h2><ul class="se">{items}</ul>')
+    return ''.join(out)
+
+SE = {
+'en': dict(file='side-effects.html', other=('side-effects-es.html', 'Español'), home='index.html', back='Back to home',
+  title='Cancer Treatment Side Effects, One by One | Dr. Alex Ehsan, MD, PhD',
+  desc='Find help for a side effect of cancer treatment: nausea, hair loss, mouth sores, tiredness, numbness and more, in English and Spanish.',
+  h1='Side effects of cancer treatment',
+  lead='Tap what is bothering you. Each one opens a plain-language page from the National Cancer Institute. Tell your own care team about any side effect you have.',
+  legal='General education only; it does not replace advice from your own care team. The linked pages belong to the National Cancer Institute, which does not endorse this site. This is Dr. Ehsan’s personal, independent website and has no connection to any of his current or former employers.',
+  body=SIDE_CSS + """<div class="call"><h2>Call your care team right away for</h2><ul>
+<li>A temperature of 100.4°F (38°C) or higher, or shaking chills</li><li>Trouble breathing, chest pain or a new cough</li><li>Bleeding or bruising that won’t stop</li>
+<li>Vomiting or diarrhea that won’t stop, or you can’t keep fluids down</li><li>A new rash, swelling, or a reaction during or after an infusion</li><li>New confusion, severe weakness or severe pain</li></ul>
+<p><strong>For a medical emergency, call 911.</strong></p></div>""" + side_links('en') + """
+<p class="note">Also helpful: <a href="medicines.html">Cancer medicines A to Z</a> · <a href="neutropenia.html">Low white cells (neutropenia)</a> · <a href="low-platelets-itp.html">Low platelets</a> · <a href="cancer-visit-guide.html">Prepare for your cancer visit</a></p>"""),
+'es': dict(file='side-effects-es.html', other=('side-effects.html', 'English'), home='es.html', back='Volver al inicio',
+  title='Efectos secundarios del tratamiento del cáncer | Dr. Alex Ehsan, MD, PhD',
+  desc='Ayuda en español para cada efecto secundario del tratamiento del cáncer: náuseas, caída del cabello, llagas en la boca, cansancio y más.',
+  h1='Efectos secundarios del tratamiento del cáncer',
+  lead='Toque lo que le molesta. Cada uno abre una página en español sencillo del Instituto Nacional del Cáncer. Avise a su propio equipo médico de cualquier efecto secundario que tenga.',
+  legal='Solo para educación general; no reemplaza el consejo de su propio equipo médico. Las páginas enlazadas son del Instituto Nacional del Cáncer, que no respalda este sitio. Este es el sitio personal e independiente del Dr. Ehsan y no tiene ninguna relación con sus empleadores actuales o anteriores.',
+  body=SIDE_CSS + """<div class="call"><h2>Llame de inmediato a su equipo médico si tiene</h2><ul>
+<li>Temperatura de 100.4 °F (38 °C) o más, o escalofríos fuertes</li><li>Dificultad para respirar, dolor de pecho o tos nueva</li><li>Sangrado o moretones que no paran</li>
+<li>Vómitos o diarrea que no paran, o no puede tomar líquidos</li><li>Un sarpullido nuevo, hinchazón o una reacción durante o después de una infusión</li><li>Confusión nueva, debilidad intensa o dolor intenso</li></ul>
+<p><strong>Para una emergencia médica, llame al 911.</strong></p></div>""" + side_links('es') + """
+<p class="note">También le puede servir: <a href="medicines-es.html">Medicamentos de la A a la Z</a> · <a href="neutropenia-es.html">Glóbulos blancos bajos (neutropenia)</a> · <a href="low-platelets-itp-es.html">Plaquetas bajas</a> · <a href="cancer-visit-guide-es.html">Prepare su consulta de cáncer</a></p>"""),
+}
+
+for spec in (SO, HC, SE):
     for L, s in spec.items():
-        open(f"{D}/{s['file']}", 'w', encoding='utf-8').write(page(L, s['file'], s['other'], s['title'], s['desc'], s['h1'], s['lead'], s['body'], s['home'], s['back'], LEGAL[L]))
+        open(f"{D}/{s['file']}", 'w', encoding='utf-8').write(page(L, s['file'], s['other'], s['title'], s['desc'], s['h1'], s['lead'], s['body'], s['home'], s['back'], s.get('legal', LEGAL[L])))
 
 # ---------------- printable waiting-room flyer with QR code ----------------
 def qr_svg(url):

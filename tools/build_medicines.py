@@ -37,6 +37,7 @@ T = {
   call_h='Call your care team right away if you have',
   call=['A temperature of 100.4°F (38°C) or higher, or shaking chills', 'Trouble breathing, chest pain or a new cough', 'Bleeding or bruising that won’t stop',
         'Vomiting or diarrhea that won’t stop, or you can’t keep fluids down', 'A new rash, swelling, or a reaction during or after an infusion', 'New confusion, severe weakness or severe pain'],
+  se=('side-effects.html', 'Help for each side effect, one by one →'),
   call_sos='For a medical emergency, call 911.',
   list_h='Medicines', kind='Type', used='Often used for', given='How it’s given', brands='Brand names',
   more_nci='National Cancer Institute', more_mlp='MedlinePlus', more='Learn more:',
@@ -64,6 +65,7 @@ T = {
   call_h='Llame de inmediato a su equipo médico si tiene',
   call=['Temperatura de 100.4 °F (38 °C) o más, o escalofríos fuertes', 'Dificultad para respirar, dolor de pecho o tos nueva', 'Sangrado o moretones que no paran',
         'Vómitos o diarrea que no paran, o no puede tomar líquidos', 'Un sarpullido nuevo, hinchazón o una reacción durante o después de una infusión', 'Confusión nueva, debilidad intensa o dolor intenso'],
+  se=('side-effects-es.html', 'Ayuda para cada efecto secundario, uno por uno →'),
   call_sos='Para una emergencia médica, llame al 911.',
   list_h='Medicamentos', kind='Tipo', used='Se usa a menudo para', given='Cómo se administra', brands='Nombres comerciales',
   more_nci='Instituto Nacional del Cáncer', more_mlp='MedlinePlus en español', more='Más información:',
@@ -153,6 +155,7 @@ def build(L):
 <section class="sec" id="types" style="padding-top:0"><div class="wrap">
 <h2>{s['types_h']}</h2><div class="types">{types}</div>
 <div class="callbox" id="when-to-call"><h2>{s['call_h']}</h2><ul>{''.join(f'<li>{x}</li>' for x in s['call'])}</ul><strong>{s['call_sos']}</strong></div>
+<p><a href="{s['se'][0]}">{s['se'][1]}</a></p>
 </div></section>
 <section class="sec" id="questions" style="padding-top:0"><div class="wrap">
 <h2>{s['ask_h']}</h2><ol class="asks">{''.join(f'<li>{x}</li>' for x in s['ask'])}</ol>
