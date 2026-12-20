@@ -240,3 +240,15 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
   caption (mostly September TikToks) and link-only posts are hidden on the page but stay in social-posts.json. 1,310 cards shown.
 - Social library: 10 public posts from Dec 16–19 added (now 1,689).
 - Still open: original scan-report, lymphoma, DVT and sickle cell pages (need Dr. Ehsan's review).
+
+## Nightly update — December 20, 2026 (Sunday; weekly deploy of the December 14–20 work)
+- Search box and guide library tested with about 80 everyday phrases (EN/ES). "cáncer del seno" had found only nasal cancer, and
+  "qué es leucemia", "mi primera cita", "defensas bajas", "high white blood cells" found nothing. Now: little words are ignored
+  (SMALL list in dist/home-search.js and in dist/patient-guides.html: change both together), words under 4 letters must start a word
+  ("mri" had matched CAR T-cell therapy), pages in the reader's language rank first, and lay synonyms were added to the terms in
+  tools/clinic_topics.py and tools/build_blood_topics.py. "Escanografía nuclear" also answers to "PET scan" (edited in the index).
+- Homepage "Myth"/"Mito" label darkened (#b02a63): the old pink was 3.6:1, below the 4.5:1 reading standard.
+- Social library: 4 public posts from Dec 19–20 added (now 1,693).
+- All pages checked at 375 and 1280 px before the deploy: no sideways scroll, script errors, unlabeled controls or low-contrast text;
+  all 52 cancer.gov links on the new side-effects and Spanish genetics pages returned 200.
+- Still open: original scan-report, lymphoma, DVT and sickle cell pages (need Dr. Ehsan's review).
