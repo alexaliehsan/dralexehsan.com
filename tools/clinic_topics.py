@@ -2,7 +2,7 @@
 NCI = 'https://www.cancer.gov/types'
 
 def add(topic):
-    topic('breast-cancer', 'breast cancer mammogram lump ER PR HER2 triple negative tamoxifen letrozole anastrozole lumpectomy mastectomy cancer de mama seno',
+    topic('breast-cancer', 'breast cancer mammogram lump ER PR HER2 triple negative tamoxifen letrozole anastrozole lumpectomy mastectomy cancer de mama seno senos pecho bolita bulto mamografia',
      [('NCI: Breast cancer treatment (PDQ)', NCI + '/breast/patient/breast-treatment-pdq'), ('NCI: Breast cancer', NCI + '/breast')],
      dict(title='Breast cancer', lead='The basics: the type you have guides the treatment.',
       what=['Breast cancer is the most common cancer in women in the U.S. other than skin cancer. Men can get it too.',
@@ -173,7 +173,7 @@ def add(topic):
       urgent=['Tiene dolor de pecho, desmayos o mucha falta de aire', 'Tiene heces negras o con sangre, o vomita sangre'],
       ask=['¿Qué tipo de anemia tengo y qué la causa?', '¿Necesito hierro y cómo sabremos que funciona?', '¿Mis familiares deben hacerse pruebas por un tipo heredado?']))
 
-    topic('enlarged-spleen', 'enlarged spleen big spleen splenomegaly spleen pain left upper quadrant ruptured spleen bazo grande esplenomegalia bazo agrandado',
+    topic('enlarged-spleen', 'enlarged spleen big spleen splenomegaly spleen pain left upper quadrant ruptured spleen bazo grande esplenomegalia bazo agrandado inflamado crecido swollen spleen',
      [('MedlinePlus: Splenomegaly', 'https://medlineplus.gov/ency/article/003276.htm'), ('MedlinePlus: Spleen diseases', 'https://medlineplus.gov/spleendiseases.html')],
      dict(title='Enlarged spleen (big spleen)', lead='A clue that points to the liver, an infection or the blood.',
       what=['The spleen sits under the left ribs. It filters the blood, removes old red cells and helps fight infection.',

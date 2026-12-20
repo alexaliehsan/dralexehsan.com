@@ -62,7 +62,7 @@ topic('hemolytic-anemia', 'hemolytic anemia hemolysis hemolisis anemia hemolitic
   urgent=['Tiene dolor de pecho, falta de aire o se siente a punto de desmayarse', 'La orina se oscurece o los ojos se ponen amarillos rápidamente', 'También tiene confusión, dolor de cabeza fuerte o puntitos rojos en la piel'],
   ask=['¿Qué está causando que mis glóbulos rojos se destruyan?', '¿Mi prueba de Coombs (DAT) es positiva?', '¿Alguno de mis medicamentos podría ser la causa?', '¿Necesito una transfusión y cuál es la meta de mi hemoglobina?']))
 
-topic('iron-deficiency-anemia', 'iron deficiency anemia low iron ferritin anemia por deficiencia de hierro hierro bajo iron pills IV iron infusion heavy periods',
+topic('iron-deficiency-anemia', 'iron deficiency anemia low iron ferritin anemia por deficiencia de hierro hierro bajo iron pills IV iron infusion heavy periods falta de hierro ferropenica ferritina baja',
  [('NHLBI: Iron-deficiency anemia', NHLBI + '/anemia/iron-deficiency-anemia'), ('NIH Office of Dietary Supplements: Iron', 'https://ods.od.nih.gov/factsheets/Iron-Consumer/')],
  dict(title='Iron deficiency anemia', lead='The most common kind of anemia, and a clue that always deserves a cause.',
   what=['Your body needs iron to make hemoglobin, the part of red cells that carries oxygen. Without enough iron, red cells become small and few.',
@@ -233,7 +233,7 @@ topic('mgus', 'MGUS monoclonal gammopathy of undetermined significance M protein
   urgent=['Tiene dolor de huesos nuevo, una fractura con un golpe pequeño o adormecimiento nuevo'],
   ask=['¿Mi MGUS es de riesgo bajo o más alto?', '¿Cada cuánto debo revisarme?', '¿Qué síntomas debo avisar entre visitas?']))
 
-topic('neutropenia', 'neutropenia low white blood cell count low WBC ANC absolute neutrophil count febrile neutropenia fever during chemo neutropenia glóbulos blancos bajos fiebre quimioterapia',
+topic('neutropenia', 'neutropenia low white blood cell count low WBC ANC absolute neutrophil count febrile neutropenia fever during chemo neutropenia glóbulos blancos bajos fiebre quimioterapia defensas bajas low white cells',
  [('CDC: Preventing infections in cancer patients', 'https://www.cdc.gov/cancer-preventing-infections/'), ('NCI: Infection and neutropenia', 'https://www.cancer.gov/about-cancer/treatment/side-effects/infection')],
  dict(title='Low white count (neutropenia)', lead='Why a low neutrophil count matters, and why fever during chemotherapy is an emergency.',
   what=['Neutrophils are white blood cells that fight bacteria. Neutropenia means the absolute neutrophil count (ANC) is low, usually under 1,500; under 500 is severe.',
@@ -252,7 +252,7 @@ topic('neutropenia', 'neutropenia low white blood cell count low WBC ANC absolut
   urgent=['Está en quimioterapia y tiene una temperatura de 100.4°F (38°C) o más. Llame de inmediato a su equipo de cáncer o vaya a emergencias; no espere hasta la mañana.'],
   ask=['¿Cuál es mi ANC hoy?', '¿Cuándo estarán más bajos mis conteos después de la quimio?', '¿A quién llamo si tengo fiebre de noche o en fin de semana?']))
 
-topic('high-white-blood-cell-count', 'high white blood cell count leukocytosis high WBC lymphocytosis neutrophilia steroids smoking leukemia glóbulos blancos altos leucocitosis',
+topic('high-white-blood-cell-count', 'high white blood cell count leukocytosis high WBC lymphocytosis neutrophilia steroids smoking leukemia glóbulos blancos altos leucocitosis high white cells',
  [('MedlinePlus: WBC count', 'https://medlineplus.gov/lab-tests/white-blood-count-wbc/'), ('NCI: Chronic lymphocytic leukemia (PDQ)', 'https://www.cancer.gov/types/leukemia/patient/cll-treatment-pdq')],
  dict(title='High white blood cell count', lead='Usually a sign the body is reacting to something. Occasionally a sign of a blood cancer.',
   what=['A normal white blood cell count (WBC) is about 4,000 to 11,000. A higher count is called leukocytosis.',
@@ -380,13 +380,13 @@ for L in ('en', 'es'):
 # His other original pages, so the search box finds them too (Dec 15, 2026). Keywords only name what each page covers.
 OTHER_PAGES = [
     ('aml-guide', 'AML (acute myeloid leukemia)', 'LMA (leucemia mieloide aguda)', 'AML acute myeloid leukemia myelogenous blasts APL promyelocytic MRD bone marrow LMA leucemia mieloide aguda mielogena LPA promielocitica'),
-    ('cancer-visit-guide', 'Prepare for your cancer visit', 'Prepare su consulta de cáncer', 'cancer visit appointment questions to ask checklist oncologist new diagnosis cita consulta preguntas lista oncologo diagnostico nuevo'),
+    ('cancer-visit-guide', 'Prepare for your cancer visit', 'Prepare su consulta de cáncer', 'cancer visit appointment questions to ask checklist oncologist new diagnosis cita consulta preguntas lista oncologo diagnostico nuevo first visit doctor primera visita medico'),
     ('second-opinion', 'Getting a second opinion', 'Cómo pedir una segunda opinión', 'second opinion segunda opinion another doctor otro medico otro doctor'),
-    ('help-with-costs', 'Help with costs, rides and medicines', 'Ayuda con costos, transporte y medicamentos', 'help cost costs money bills copay co-pay insurance Medi-Cal Covered California BenefitsCal ride rides transportation food housing 211 support ayuda costo costos dinero cuentas copago seguro transporte comida vivienda apoyo'),
+    ('help-with-costs', 'Help with costs, rides and medicines', 'Ayuda con costos, transporte y medicamentos', 'help cost costs money bills copay co-pay insurance Medi-Cal Covered California BenefitsCal ride rides to appointment transportation food housing 211 support ayuda costo costos dinero cuentas copago seguro medico Medical transporte cita comida vivienda apoyo pagar'),
     ('cdh1-guide', 'CDH1 and your next conversation', 'CDH1 y su próxima conversación', 'CDH1 genetic genetics gene result inherited hereditary genetica genetico gen resultado hereditario'),
     ('health-guides', 'Health explainers: diabetes, blood pressure, concussion, depression', 'Temas de salud: diabetes, presión alta, conmoción, depresión', 'health explainers type 2 diabetes sugar high blood pressure hypertension concussion depression biomarkers ER PR HER2 salud azucar presion arterial alta hipertension conmocion cerebral golpe en la cabeza depresion biomarcadores'),
-    ('genetics', 'Genes and genetic variants', 'Genes y pruebas genéticas', 'genes genetics genetic testing variants VUS BRCA BRCA1 BRCA2 Lynch hereditary inherited cancer gene directory genetica geneticas prueba pruebas resultado variante mutacion significado incierto hereditario heredado cancer gen'),
-    ('side-effects', 'Side effects of cancer treatment', 'Efectos secundarios del tratamiento del cáncer', 'side effect effects chemo chemotherapy immunotherapy radiation nausea vomiting diarrhea constipation mouth sores dry mouth appetite weight loss tired tiredness fatigue sleep insomnia pain memory chemo brain numbness tingling neuropathy hair loss alopecia skin rash nails swelling edema lymphedema infection fever bruising bleeding urinary bladder fertility sexual efecto efectos secundario secundarios quimio quimioterapia inmunoterapia radiacion nauseas vomitos diarrea estrenimiento llagas en la boca seca apetito peso cansancio fatiga dormir insomnio dolor memoria adormecimiento entumecimiento hormigueo neuropatia caida del cabello pelo piel sarpullido unas hinchazon linfedema infeccion fiebre moretones sangrado orina vejiga fertilidad sexual'),
+    ('genetics', 'Genes and genetic variants', 'Genes y pruebas genéticas', 'genes genetics genetic testing variants VUS BRCA BRCA1 BRCA2 Lynch hereditary inherited cancer gene directory genetica geneticas prueba pruebas resultado variante mutacion significado incierto hereditario heredado cancer gen examen genetico'),
+    ('side-effects', 'Side effects of cancer treatment', 'Efectos secundarios del tratamiento del cáncer', 'side effect effects chemo chemotherapy immunotherapy radiation nausea vomiting throwing up diarrhea constipation mouth sores dry mouth appetite weight loss tired tiredness fatigue sleep insomnia pain memory chemo brain numbness tingling neuropathy hair loss alopecia skin rash nails swelling edema lymphedema infection fever bruising bleeding urinary bladder fertility sexual efecto efectos secundario secundarios quimio quimioterapia inmunoterapia radiacion nauseas vomitos diarrea estrenimiento llagas en la boca seca apetito peso cansancio fatiga dormir insomnio dolor memoria adormecimiento entumecimiento hormigueo neuropatia caida del cabello pelo piel sarpullido unas hinchazon linfedema infeccion fiebre moretones sangrado orina vejiga fertilidad sexual'),
     ('books', 'Books by Dr. Ehsan', 'Libros del Dr. Ehsan', 'book books libro libros kids children ninos infantil cookbook recipes recetas fatty liver higado graso kitchen cocina Amazon Kindle'),
 ]
 for base, en_t, es_t, terms in OTHER_PAGES:

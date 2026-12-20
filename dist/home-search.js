@@ -7,6 +7,11 @@
              : { all: 'See all results for', none: 'No guide with that name. Search the guide library for', en: 'English', sp: 'Spanish', med: 'Medicine' };
   var data = null, loading = null;
   var norm = function (s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+  /* Little words people type in a question ('what is', 'qué es', 'del') do not have to match. */
+  var SMALL = ' what is are the a an of for to my in and how do i have with que es son el la los las un una de del por para mi mis en y con como tengo ';
+  function keyWords(nq) { var all = nq.split(' '), key = all.filter(function (w) { return SMALL.indexOf(' ' + w + ' ') < 0; }); return key.length ? key : all; }
+  /* Short words (MRI, CT) must start a word; longer ones may match inside one. */
+  function has(k, w) { return w.length < 4 ? (' ' + k).indexOf(' ' + w) > -1 : k.indexOf(w) > -1; }
   function load() {
     var get = function (u) { return fetch(u).then(function (r) { return r.json(); }).catch(function () { return []; }); };
     return loading || (loading = Promise.all([get('medicines-index.json'), get('patient-guide-index.json')]).then(function (all) {
@@ -21,14 +26,14 @@
     var q = input.value.trim(), nq = norm(q);
     if (nq.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
     if (!data) { load().then(render); return; }
-    var words = nq.split(' ');
+    var words = keyWords(nq);
     var want = es ? 'Spanish' : 'English';
-    var hits = data.filter(function (g) { return !(g.med && g.lang !== want) && words.every(function (w) { return g.k.indexOf(w) > -1; }); })
+    var hits = data.filter(function (g) { return !(g.med && g.lang !== want) && words.every(function (w) { return has(g.k, w); }); })
       .map(function (g) {
-        var s = g.t === nq ? 0 : g.t.indexOf(nq) === 0 ? 1 : g.t.indexOf(nq) > -1 ? 2 : 3;
+        var s = g.t === nq ? 0 : g.t.indexOf(nq) === 0 ? 1 : words.every(function (w) { return has(g.t, w); }) ? 2 : 3;
         if (g.med) s = Math.min(s, 1) - 0.5;
         if (g.orig) s -= 1.5; /* Dr. Ehsan's own pages first */
-        return { g: g, s: s + (g.lang === want ? 0 : (g.med ? 5 : 0.5)) };
+        return { g: g, s: s + (g.lang === want ? 0 : (g.med ? 5 : 2)) };
       })
       .sort(function (a, b) { return a.s - b.s || a.g.title.length - b.g.title.length; })
       .slice(0, 7);
