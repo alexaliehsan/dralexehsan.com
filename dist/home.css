@@ -160,7 +160,7 @@ p{margin:0 0 1em}
 .myth .m{font:700 1.25rem/1.3 var(--display);color:var(--ink);background:#ffe6ef;border-radius:16px;padding:16px 16px 14px;margin-bottom:10px}
 .myth .f{background:var(--pac-l);border-radius:16px;padding:14px 16px;font-size:1.02rem}
 .myth .tag{display:block;font:800 .78rem var(--body);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
-.t-myth{color:var(--bou)}.t-fact{color:var(--pac)}
+.t-myth{color:#b02a63}.t-fact{color:var(--pac)}
 .mc-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
 .mc-nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:700 1.3rem var(--body);cursor:pointer}
 .mc-nav button:hover{border-color:var(--jac);color:var(--jac)}
