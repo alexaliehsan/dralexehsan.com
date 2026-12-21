@@ -252,3 +252,13 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
 - All pages checked at 375 and 1280 px before the deploy: no sideways scroll, script errors, unlabeled controls or low-contrast text;
   all 52 cancer.gov links on the new side-effects and Spanish genetics pages returned 200.
 - Still open: original scan-report, lymphoma, DVT and sickle cell pages (need Dr. Ehsan's review).
+
+## Nightly update — December 21, 2026 (Monday; commits carry [skip netlify], goes live Sunday Dec 27)
+- hreflang x-default (→ English page) added to the 28 EN/ES page pairs that lacked it (topic pages, hubs, medicines, AML, genetics,
+  health guides). In build_blood_topics.py and build_medicines.py; aml-guide, genetics, health-guides edited by hand.
+- Topic, hub, books, second-opinion, help-with-costs and side-effects pages (54): `<main id="main">` now starts before the
+  .p-hero heading, so "Skip to main content" lands on the page title and axe no longer reports content outside landmarks.
+  No visible change. In build_blood_topics.py, build_books.py, build_patient_pages.py.
+- axe-core (WCAG 2 A/AA) on all 75 pages at phone width: no serious or critical issues. Remaining minor notes: homepage sections
+  outside landmarks (.where, stats), medicines h1 outside main, flyers have no main (print pages, noindex).
+- Still open: original scan-report, lymphoma, DVT and sickle cell pages (need Dr. Ehsan's review).
