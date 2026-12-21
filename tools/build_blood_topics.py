@@ -341,8 +341,8 @@ def shell(L, file, other_file, title, desc, h1, lead, body, page_type='MedicalWe
 <a class="brand" href="{s['home']}"><span class="mark" aria-hidden="true">AE</span><span><b>Dr. Alex Ehsan</b><small>{s['back']}</small></span></a>
 <a class="lang-m" style="display:inline-flex" href="{other_file}">{s['other']}</a>
 </div></header>
-<section class="p-hero"><div class="wrap"><h1>{h1}</h1><p>{lead}</p></div></section>
-<main id="main"><section class="sec" style="padding-top:28px"><div class="wrap p-body">{body}</div></section></main>
+<main id="main"><section class="p-hero"><div class="wrap"><h1>{h1}</h1><p>{lead}</p></div></section>
+<section class="sec" style="padding-top:28px"><div class="wrap p-body">{body}</div></section></main>
 <footer class="foot"><div class="wrap"><p class="legal" style="border:0;margin:0;padding:0">{s['legal']}</p></div></footer>
 </body></html>'''
 
