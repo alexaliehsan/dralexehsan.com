@@ -125,7 +125,7 @@ def build(L):
 <title>{e(s['title'])}</title>
 <meta name="description" content="{e(s['desc'])}">
 <link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="en" href="{SITE}/medicines.html"><link rel="alternate" hreflang="es" href="{SITE}/medicines-es.html">
+<link rel="alternate" hreflang="en" href="{SITE}/medicines.html"><link rel="alternate" hreflang="es" href="{SITE}/medicines-es.html"><link rel="alternate" hreflang="x-default" href="{SITE}/medicines.html">
 <meta name="theme-color" content="#5b3fa0"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:title" content="{e(s['title'])}"><meta property="og:description" content="{e(s['desc'])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/share-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="article"><meta property="og:site_name" content="Dr. Alex Ehsan, MD, PhD"><meta property="og:locale" content="{'es_US' if L == 'es' else 'en_US'}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@DrAlexEhsan">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
