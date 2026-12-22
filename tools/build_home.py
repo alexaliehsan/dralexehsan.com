@@ -350,6 +350,7 @@ def build(L):
 <details class="menu"><summary>{s['menu']}</summary><nav aria-label="Main">{nav}{lang}</nav></details>
 </div></header>
 
+<main id="main">
 <section class="hero"><div class="wrap hero-in">
 <div>
 <p class="where">{svg(I['book'])}{s['where']}</p>
@@ -363,17 +364,16 @@ def build(L):
 </form>
 <div class="chips">{chips}</div>
 </div>
-<aside class="mythcard" aria-labelledby="myth-h" aria-live="polite">
+<section class="mythcard" aria-labelledby="myth-h" aria-live="polite">
 <div class="mc-top"><h2 id="myth-h">{s['myth_h']}</h2><p>{s['myth_p']}</p></div>
 <ul class="myths">{myths}</ul>
 <div class="mc-nav"><button type="button" class="mc-prev" aria-label="{s['myth_prev']}">←</button><span class="mc-dots" aria-hidden="true"></span><button type="button" class="mc-next" aria-label="{s['myth_next']}">→</button></div>
 <a class="mc-src" href="{s['myth_url']}" target="_blank" rel="noopener">{s['myth_src']}</a>
-</aside>
+</section>
 </div>{SKY}</section>
 
 <section class="stats" aria-label="{s['where']}"><div class="wrap"><ul>{stats}</ul></div></section>
 
-<main id="main">
 <section class="sec" id="help" aria-labelledby="help-h"><div class="wrap">
 <span id="care"></span>
 <div class="sec-head"><h2 id="help-h">{s['help_h']}</h2><p>{s['help_p']}</p></div>

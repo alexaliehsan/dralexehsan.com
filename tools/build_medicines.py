@@ -139,11 +139,11 @@ def build(L):
 <a class="brand" href="{s['home']}"><span class="mark" aria-hidden="true">AE</span><span><b>Dr. Alex Ehsan</b><small>{s['back']}</small></span></a>
 <a class="lang-m" style="display:inline-flex" href="{s['other']}">{s['other_label']}</a>
 </div></header>
+<main id="main">
 <section class="med-hero"><div class="wrap">
 <h1>{s['h1']}</h1><p>{s['lead']}</p>
 <div class="med-find"><label for="mq">{s['filter_label']}</label><input id="mq" type="search" placeholder="{e(s['filter_ph'])}" autocomplete="off"></div>
 </div></section>
-<main id="main">
 <section class="sec" style="padding-top:44px"><div class="wrap">
 <h2>{s['list_h']}</h2><p id="med-none">{s['none']}</p>
 <div class="meds" id="meds">{''.join(cards)}</div>
