@@ -150,7 +150,7 @@ def build(L):
 </div></section>
 <section class="sec" id="regimens" style="padding-top:0"><div class="wrap">
 <div class="sec-head"><h2>{s['reg_h']}</h2><p>{s['reg_p']}</p></div>
-<table class="reg"><thead><tr><th scope="col"></th><th scope="col">{s['contains']}</th><th scope="col">{s['reg_used']}</th></tr></thead><tbody>{regs}</tbody></table>
+<table class="reg"><thead><tr><th scope="col"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">{'Combinación' if es else 'Combination'}</span></th><th scope="col">{s['contains']}</th><th scope="col">{s['reg_used']}</th></tr></thead><tbody>{regs}</tbody></table>
 </div></section>
 <section class="sec" id="types" style="padding-top:0"><div class="wrap">
 <h2>{s['types_h']}</h2><div class="types">{types}</div>
