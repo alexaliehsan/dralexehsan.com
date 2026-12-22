@@ -1,4 +1,4 @@
-# Cloudflare Pages / Netlify response headers
+# Netlify response headers (each file matches only one caching rule, so values are not merged twice)
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -11,16 +11,14 @@
   Cache-Control: public, max-age=0, must-revalidate
 
 # Images and icons rarely change: keep 30 days, refresh in the background
-/posters/*
-  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
-/illustrations/*
-  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
-/qr/*
-  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
 /*.png
   Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
-/favicon.*
-  Cache-Control: public, max-age=2592000
+/*.jpg
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+/*.svg
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+/*.ico
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
 
 # Scripts, styles and data: 1 hour, refresh in the background
 /*.js
@@ -28,6 +26,4 @@
 /*.css
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 /*.json
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-/guides/*.css
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
