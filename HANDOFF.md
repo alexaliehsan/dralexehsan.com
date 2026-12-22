@@ -262,3 +262,16 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
 - axe-core (WCAG 2 A/AA) on all 75 pages at phone width: no serious or critical issues. Remaining minor notes: homepage sections
   outside landmarks (.where, stats), medicines h1 outside main, flyers have no main (print pages, noindex).
 - Still open: original scan-report, lymphoma, DVT and sickle cell pages (need Dr. Ehsan's review).
+
+## Nightly update — December 22, 2026 (Tuesday; commits carry [skip netlify], goes live Sunday Dec 27)
+- Social library: 6 public posts from Dec 21–22 (Instagram, TikTok, Facebook) added from Metricool (now 1,741). The Dec 20 TikTok
+  GLP-1 post had been saved with the profile address; it now opens the video. (The Dec 19 X post "After 2 years of bone-strengthening
+  drugs" still links to the X profile: its status URL was not available.) Metricool's Facebook id for the Dec 20 lymphedema post
+  differs from the one already saved, so it was not added again.
+- Accessibility: homepage hero (EN/ES) and medicines page title now sit inside `<main>` (tools/build_home.py, build_medicines.py);
+  the homepage myth card is a labelled `<section>` (was `<aside>`, which may not sit inside main). Medicines combination table's
+  first column header has a screen-reader label. axe (after animations settle): no issues on both homepages and medicines pages.
+  Note: running axe before the homepage fade-in finishes reports false color-contrast hits; wait ~4 s.
+- dist/_headers: .jpg, .svg and .ico now cached 30 days like .png; removed rules for retired /posters, /illustrations, /qr and the
+  overlapping /favicon.* and /guides/*.css rules (Netlify merges values when two rules match one file).
+- Still open: original scan-report, lymphoma, DVT and sickle cell pages (need Dr. Ehsan's review).
