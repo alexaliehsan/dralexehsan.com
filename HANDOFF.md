@@ -275,3 +275,13 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
 - dist/_headers: .jpg, .svg and .ico now cached 30 days like .png; removed rules for retired /posters, /illustrations, /qr and the
   overlapping /favicon.* and /guides/*.css rules (Netlify merges values when two rules match one file).
 - Still open: original scan-report, lymphoma, DVT and sickle cell pages (need Dr. Ehsan's review).
+
+## Nightly update — December 23, 2026 (Wednesday; commits carry [skip netlify], goes live Sunday Dec 27)
+- Social library: 5 public posts from Dec 21–23 added from Metricool (Facebook and Instagram fertility-before-treatment and melanoma
+  vaccine posts, YouTube lung-cancer-in-never-smokers video); now 1,746. The other Dec 21–22 Metricool rows were already saved.
+- Patient guide library (patient-guides.html): the cards in the page itself (shown before the search index loads, and what search
+  engines read) are now his 24 English original guides instead of the first 24 MedlinePlus topics A–Z ("A1C", "Abortion"...).
+  Once the index loads, the order is unchanged (original guides first). Hand-edited page.
+- External link check of all 433 outside links on the site: no broken links (only bot-blocking 403/429 from CDC, NIH ODS,
+  BenefitsCal, Patient Advocate Foundation and LinkedIn, which open normally in a browser).
+- Still open: original scan-report, lymphoma, DVT and sickle cell pages (need Dr. Ehsan's review).
