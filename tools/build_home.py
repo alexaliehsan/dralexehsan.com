@@ -134,7 +134,7 @@ S = {
     about_h='About Dr. Ehsan',
     about=['Dr. Alex Ehsan is a medical oncologist, hematologist and internist who cares for adults with cancer and blood disorders across Los Angeles, and supports patients and families through palliative and hospice care.',
            'He started this free website because patients kept asking the same good questions — and deserved clear, written answers they could take home and share.'],
-    creds=['Board certified, Medical Oncology', 'Board certified, Internal Medicine', 'Top Doctor in Texas', 'Patient’s Choice Award', 'Speaks English, Spanish and Farsi'],
+    creds=['Board certified, Medical Oncology', 'Board certified, Hematology', 'Board certified, Internal Medicine', 'Fellow, American College of Physicians (FACP)', 'Bone marrow transplant trained', 'Top Doctor in Texas', 'Patient’s Choice Award', 'Speaks English, Spanish and Farsi'],
     path_h='Training and practice',
     path=[('Medical degree', 'Universidad Central del Este, 2000'),
           ('Internal medicine residency', 'Scott & White / Texas A&M College of Medicine, Temple, Texas'),
@@ -227,7 +227,7 @@ S = {
     about_h='Sobre el Dr. Ehsan',
     about=['El Dr. Alex Ehsan es oncólogo médico, hematólogo e internista. Atiende a adultos con cáncer y enfermedades de la sangre en Los Ángeles y acompaña a pacientes y familias con cuidados paliativos y de hospicio.',
            'Creó este sitio gratuito porque sus pacientes hacían las mismas buenas preguntas, y merecían respuestas claras por escrito para llevar a casa y compartir.'],
-    creds=['Certificado en Oncología Médica', 'Certificado en Medicina Interna', 'Top Doctor en Texas', 'Premio Patient’s Choice', 'Habla español, inglés y farsi'],
+    creds=['Certificado en Oncología Médica', 'Certificado en Hematología', 'Certificado en Medicina Interna', 'Fellow del American College of Physicians (FACP)', 'Formación en trasplante de médula ósea', 'Top Doctor en Texas', 'Premio Patient’s Choice', 'Habla español, inglés y farsi'],
     path_h='Formación y práctica',
     path=[('Título de médico', 'Universidad Central del Este, 2000'),
           ('Residencia en medicina interna', 'Scott & White / Texas A&M College of Medicine, Temple, Texas'),
@@ -393,7 +393,7 @@ def build(L):
 </div></section>
 
 <section class="sec about" id="about" aria-labelledby="about-h"><div class="wrap about-grid">
-<div class="portrait{' has-photo' if photo else ''}">{photo}<div class="cap-box"><div class="cap-name">Dr. Alex Ehsan, MD, PhD</div><div class="cap">{s['portrait_cap']}</div></div></div>
+<div class="portrait{' has-photo' if photo else ''}">{photo}<div class="cap-box"><div class="cap-name">Dr. Alex Ehsan, MD, PhD, FACP</div><div class="cap">{s['portrait_cap']}</div></div></div>
 <div><h2 id="about-h">{s['about_h']}</h2>{''.join(f'<p>{p}</p>' for p in s['about'])}
 <div class="creds">{creds}</div>
 <details class="train"><summary>{s['train_h']}</summary>
