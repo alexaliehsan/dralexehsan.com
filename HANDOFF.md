@@ -285,3 +285,11 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
 - External link check of all 433 outside links on the site: no broken links (only bot-blocking 403/429 from CDC, NIH ODS,
   BenefitsCal, Patient Advocate Foundation and LinkedIn, which open normally in a browser).
 - Still open: original scan-report, lymphoma, DVT and sickle cell pages (need Dr. Ehsan's review).
+
+## Nightly update — December 24, 2026 (Thursday; commits carry [skip netlify], goes live Sunday Dec 27)
+- Social library: 3 public posts from Dec 23 added from Metricool (Instagram reel and TikTok on HPV self-collected cervical screening,
+  Facebook anito-cel CAR T for myeloma); now 1,749. YouTube showed nothing new for Dec 22–24.
+- Homepage (EN/ES) Physician JSON-LD now has honorificSuffix "MD, PhD, FACP" (tools/build_home.py), matching Dec 23's About update.
+  Note: the Dec 23 About commit (6cdaffe) lacked "[skip netlify]", but netlify-ignore.sh skips weekday builds anyway.
+- Homepages and social page checked at 375 and 1280 px: no sideways scroll or script errors; the 8 credential chips wrap cleanly.
+- Still open: original scan-report, lymphoma, DVT and sickle cell pages (need Dr. Ehsan's review).
