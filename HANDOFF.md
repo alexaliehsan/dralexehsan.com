@@ -293,3 +293,14 @@ Metricool brand 6951175 (free plan; CSV export locked) · Buffer free plan (X, T
   Note: the Dec 23 About commit (6cdaffe) lacked "[skip netlify]", but netlify-ignore.sh skips weekday builds anyway.
 - Homepages and social page checked at 375 and 1280 px: no sideways scroll or script errors; the 8 credential chips wrap cleanly.
 - Still open: original scan-report, lymphoma, DVT and sickle cell pages (need Dr. Ehsan's review).
+
+## Nightly update — December 25, 2026 (Friday; commits carry [skip netlify], goes live Sunday Dec 27)
+- New scans.html / scans-es.html ("Understand my scan", tools/build_patient_pages.py SCAN_GROUPS): links only, no advice of our own:
+  RadiologyInfo.org pages (ACR/RSNA) in the reader's language for PET/CT, CT (body, chest, belly), MRI, bone scan, ultrasound, mammogram,
+  breast MRI and "how to read your PET/CT / lung screening report", plus NCI staging and pathology-report pages and MedlinePlus imaging
+  (all returned 200 on Dec 25), and four neutral questions to bring. Homepage Start Here step 2, the Scans chip and the scan-report FAQ
+  now open it (tools/build_home.py; was MedlinePlus general imaging). In OTHER_PAGES (search) and the sitemap.
+- Social library: 2 public posts from Dec 25 (Facebook, Instagram: staying active during treatment); now 1,751. YouTube none Dec 22–25.
+- Netlify email Dec 24: invoice paid, memo "1000 credits per month" (the account now appears to have a paid credit plan). Weekly Sunday
+  deploy rule unchanged.
+- Still open: original lymphoma, DVT and sickle cell pages (need Dr. Ehsan's review).
