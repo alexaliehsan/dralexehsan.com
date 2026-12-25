@@ -217,7 +217,68 @@ SE = {
 <p class="note">También le puede servir: <a href="medicines-es.html">Medicamentos de la A a la Z</a> · <a href="neutropenia-es.html">Glóbulos blancos bajos (neutropenia)</a> · <a href="low-platelets-itp-es.html">Plaquetas bajas</a> · <a href="cancer-visit-guide-es.html">Prepare su consulta de cáncer</a></p>"""),
 }
 
-for spec in (SO, HC, SE):
+# ---------------- understand my scan (Start Here step 2; links only, Dec 25, 2026) ----------------
+# No medical content of our own: each scan type links to the RadiologyInfo.org patient page (American College of
+# Radiology and RSNA) in the reader's language, plus NCI and MedlinePlus pages. All URLs returned 200 on Dec 25, 2026.
+RI = 'https://www.radiologyinfo.org/{L}/info/{p}'
+SCAN_GROUPS = [
+ ('scans', 'Scans used in cancer care', 'Estudios que se usan en el cuidado del cáncer', [
+  ('pet', 'PET/CT scan', 'PET/TC (tomografía por emisión de positrones)'),
+  ('bodyct', 'CT scan of the body', 'TC (tomografía computarizada) del cuerpo'),
+  ('chestct', 'CT scan of the chest', 'TC del tórax (pecho)'),
+  ('abdominct', 'CT scan of the belly and pelvis', 'TC del abdomen y la pelvis'),
+  ('bodymr', 'MRI of the body', 'RM (resonancia magnética) del cuerpo'),
+  ('bone-scan', 'Bone scan', 'Gammagrafía de hueso'),
+  ('genus', 'Ultrasound', 'Ultrasonido (ecografía)')]),
+ ('breast', 'Breast imaging', 'Estudios de la mama', [
+  ('mammo', 'Mammogram', 'Mamografía'),
+  ('breastmr', 'Breast MRI', 'Resonancia magnética de la mama')]),
+ ('reports', 'Reading your report', 'Cómo leer su informe', [
+  ('htr-your-pet-ct-radiology-report', 'How to read your PET/CT report', 'Cómo leer el informe de su PET/TC'),
+  ('htr-lung-cancer-screening-report', 'How to read your lung cancer screening report', 'Cómo leer el informe de su examen de detección del cáncer de pulmón')]),
+]
+SCAN_MORE = {
+ 'en': [('https://www.cancer.gov/about-cancer/diagnosis-staging/staging', 'Cancer staging: what the stage means (National Cancer Institute)'),
+        ('https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/pathology-reports-fact-sheet', 'Your pathology (biopsy) report (National Cancer Institute)'),
+        ('https://medlineplus.gov/diagnosticimaging.html', 'All imaging tests (MedlinePlus)')],
+ 'es': [('https://www.cancer.gov/espanol/cancer/diagnostico-estadificacion/estadificacion', 'La estadificación del cáncer: qué significa la etapa (Instituto Nacional del Cáncer)'),
+        ('https://www.cancer.gov/espanol/cancer/diagnostico-estadificacion/diagnostico/hoja-informativa-informes-de-patologia', 'Su informe de patología (biopsia) (Instituto Nacional del Cáncer)'),
+        ('https://medlineplus.gov/spanish/diagnosticimaging.html', 'Todos los estudios por imágenes (MedlinePlus)')],
+}
+
+def scan_links(L):
+    out = []
+    for gid, en, es, rows in SCAN_GROUPS:
+        items = ''.join(f'<li><a href="{RI.format(L=L, p=p)}" target="_blank" rel="noopener">{e if L == "en" else s}</a></li>' for p, e, s in rows)
+        out.append(f'<h2 id="{gid}">{en if L == "en" else es}</h2><ul class="se">{items}</ul>')
+    items = ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a></li>' for u, t in SCAN_MORE[L])
+    out.append(f'<h2 id="more">{"Biopsy, stage and other tests" if L == "en" else "Biopsia, etapa y otros estudios"}</h2><ul class="se">{items}</ul>')
+    return ''.join(out)
+
+SC = {
+'en': dict(file='scans.html', other=('scans-es.html', 'Español'), home='index.html', back='Back to home',
+  title='Understand My Scan: PET, CT, MRI and More | Dr. Alex Ehsan, MD, PhD',
+  desc='Plain-language guides to PET/CT, CT, MRI, bone scans, ultrasound and mammograms, and how to read your report, in English and Spanish.',
+  h1='Understand my scan',
+  lead='Tap the scan you had. Each one opens a plain-language page from RadiologyInfo.org, written by radiologists. Go over your own results with your care team.',
+  legal='General education only; it does not replace advice from your own care team. The linked pages belong to RadiologyInfo.org (American College of Radiology and RSNA), the National Cancer Institute and MedlinePlus, which do not endorse this site. This is Dr. Ehsan’s personal, independent website and has no connection to any of his current or former employers.',
+  body=SIDE_CSS + scan_links('en') + """
+<h2 id="ask">Questions to bring to your visit</h2><ul>
+<li>What did the scan show, in plain words?</li><li>Is anything different from my last scan?</li><li>What happens next, and do I need another test?</li><li>Can I have a copy of the report and the images?</li></ul>
+<p class="note">Also helpful: <a href="cancer-visit-guide.html">Prepare for your cancer visit</a> · <a href="blood-disorders.html">Cancer and blood topics</a> · <a href="second-opinion.html">Getting a second opinion</a></p>"""),
+'es': dict(file='scans-es.html', other=('scans.html', 'English'), home='es.html', back='Volver al inicio',
+  title='Entender mi estudio: PET, TC, resonancia y más | Dr. Alex Ehsan, MD, PhD',
+  desc='Guías en español sencillo sobre la PET/TC, la TC, la resonancia, la gammagrafía, el ultrasonido y la mamografía, y cómo leer su informe.',
+  h1='Entender mi estudio',
+  lead='Toque el estudio que le hicieron. Cada uno abre una página en español de RadiologyInfo.org, escrita por radiólogos. Repase sus propios resultados con su equipo médico.',
+  legal='Solo para educación general; no reemplaza el consejo de su propio equipo médico. Las páginas enlazadas son de RadiologyInfo.org (American College of Radiology y RSNA), del Instituto Nacional del Cáncer y de MedlinePlus, que no respaldan este sitio. Este es el sitio personal e independiente del Dr. Ehsan y no tiene ninguna relación con sus empleadores actuales o anteriores.',
+  body=SIDE_CSS + scan_links('es') + """
+<h2 id="ask">Preguntas para llevar a su cita</h2><ul>
+<li>¿Qué mostró el estudio, en palabras sencillas?</li><li>¿Hay algo diferente desde mi último estudio?</li><li>¿Qué sigue? ¿Necesito otro estudio?</li><li>¿Me pueden dar una copia del informe y de las imágenes?</li></ul>
+<p class="note">También le puede servir: <a href="cancer-visit-guide-es.html">Prepare su consulta de cáncer</a> · <a href="blood-disorders-es.html">Temas de cáncer y sangre</a> · <a href="second-opinion-es.html">Cómo pedir una segunda opinión</a></p>"""),
+}
+
+for spec in (SO, HC, SE, SC):
     for L, s in spec.items():
         open(f"{D}/{s['file']}", 'w', encoding='utf-8').write(page(L, s['file'], s['other'], s['title'], s['desc'], s['h1'], s['lead'], s['body'], s['home'], s['back'], s.get('legal', LEGAL[L])))
 
